@@ -13,7 +13,7 @@
   <img src="https://img.shields.io/badge/Kotlin-2.2-7F52FF?logo=kotlin&logoColor=white" alt="Kotlin" />
   <img src="https://img.shields.io/badge/Jetpack%20Compose-Material%203-4285F4?logo=jetpackcompose&logoColor=white" alt="Jetpack Compose" />
   <img src="https://img.shields.io/badge/Min%20SDK-24-3DDC84?logo=android&logoColor=white" alt="Min SDK 24" />
-  <img src="https://img.shields.io/badge/Version-v1.0.0-0D9488" alt="v1.0.0" />
+  <img src="https://img.shields.io/badge/Version-v1.1.0-0D9488" alt="v1.1.0" />
   <a href="LICENSE">
     <img src="https://img.shields.io/badge/License-MIT-F59E0B" alt="MIT License" />
   </a>
@@ -23,12 +23,16 @@
 </p>
 
 <p align="center">
+  <a href="https://artem-spb.github.io/ComposeScope/">
+    <img src="https://img.shields.io/badge/Try%20Live-Web%20Demo%20(Wasm)-0D9488?style=for-the-badge&logo=webassembly&logoColor=white" alt="Try Live Web Demo" />
+  </a>
+  &nbsp;
   <a href="https://github.com/Artem-SPb/ComposeScope/releases/latest">
     <img src="https://img.shields.io/badge/Download%20APK-GitHub%20Releases-1D4ED8?style=for-the-badge&logo=android&logoColor=white" alt="Download APK" />
   </a>
   &nbsp;
   <a href="docs/USER_GUIDE.md">
-    <img src="https://img.shields.io/badge/Read-User%20Guide-0D9488?style=for-the-badge" alt="User Guide" />
+    <img src="https://img.shields.io/badge/Read-User%20Guide-475569?style=for-the-badge" alt="User Guide" />
   </a>
 </p>
 
@@ -55,8 +59,8 @@ You do **not** need Android Studio just to use the sandbox:
 
 | Way to Try | Who It's For | Status |
 |---|---|---|
+| 🌐 **[Live Web Demo (GitHub Pages)](https://artem-spb.github.io/ComposeScope/)** | Try all 19 interactive labs straight in your browser via **Compose Multiplatform (Wasm)** — zero installation! | ✅ Ready (v1.1) |
 | 📱 **Android APK ([GitHub Releases](https://github.com/Artem-SPb/ComposeScope/releases/latest))** | Anyone with an Android phone (Android 7.0+) — download & install in seconds | ✅ Available with releases |
-| 🌐 **Web Version in Browser (Compose Multiplatform / Wasm)** | Try interactive labs straight from a browser link with zero installation | 🧭 Planned (post-v1.0) |
 | 💻 **Build from Source (Android Studio / Gradle)** | Developers exploring the codebase, previews, or contributing | ✅ Available now |
 
 ---
@@ -81,7 +85,7 @@ You do **not** need Android Studio just to use the sandbox:
 | **4. Side-Effects** | `Side-Effects Live Timeline` (`LaunchedEffect`, `DisposableEffect`, `SideEffect`, `rememberCoroutineScope`) | `v0.2` | ✅ Ready |
 | **5. Animations, Gestures & Canvas** | `animate*AsState` (Spring vs Tween), `AnimatedVisibility/Content`, Gestures (`pointerInput`), `Canvas Lab` | `v1.0` | ✅ Ready |
 | **6. Migration & Practice** | Interactive `XML → Compose` cheatsheet, `AndroidView` interop, *"Fix Compose"* mini-challenges | `v1.0` | ✅ Ready |
-| **Web Demo (Optional)** | Browser sandbox powered by **Compose Multiplatform (Web / Wasm)** on GitHub Pages — zero installation | `post-v1.0` | 🌐 Exploring |
+| **Web Demo (Compose Multiplatform / Wasm)** | Full 19-lab browser sandbox deployed on GitHub Pages with `localStorage` persistence | `v1.1` | ✅ Ready |
 
 ---
 
@@ -123,26 +127,24 @@ You do **not** need Android Studio just to use the sandbox:
 ## Project Structure
 
 ```text
+shared/src/
+├── commonMain/kotlin/com/artspb/composescope/
+│   ├── ComposeScopeRoot.kt     # Shared root & adaptive navigation (Android + Web)
+│   ├── domain/model/           # AppLanguage, ThemeMode, LabModule, LabTopic
+│   ├── data/                   # PreferencesStore interface, CatalogRepository
+│   ├── core/
+│   │   ├── i18n/               # AppStrings, StringsRu, StringsEn (all 6 modules)
+│   │   ├── code/               # KotlinSyntaxHighlighter (zero-dependency lexer)
+│   │   ├── platform/           # PlatformServices (Clipboard, SystemBars, Interop)
+│   │   └── ui/                 # M3 theme, LabScaffold, PreviewStageBox, LiveCodeCard
+│   └── feature/                # HomeScreen + Modules 1–6 (19 interactive labs)
+├── commonTest/                 # Cross-platform unit tests for all 6 modules
+└── wasmJsMain/                 # ComposeViewport, localStorage, Clipboard, index.html
+
 app/src/main/java/com/artspb/composescope/
-├── ComposeScopeApp.kt          # Application + AppContainer (manual DI)
-├── MainActivity.kt             # Edge-to-edge host, theme & LocalStrings provider
-├── domain/model/               # AppLanguage, ThemeMode, LabModule, LabTopic
-├── data/                       # PreferencesRepository (DataStore), CatalogRepository
-├── core/
-│   ├── i18n/                   # AppStrings, StringsRu, StringsEn
-│   ├── code/                   # KotlinSyntaxHighlighter (zero-dependency lexer)
-│   └── ui/
-│       ├── theme/              # Custom M3 Light/Dark palette, typography, shapes
-│       └── components/         # LabScaffold, PreviewStageBox, LiveCodeCard, controls
-├── navigation/                 # Type-safe @Serializable routes & NavHost
-└── feature/
-    ├── home/                   # AppViewModel & HomeScreen catalog
-    ├── module1/                # 5 Basics & Layout labs
-    ├── module2/                # 4 Lists & Material 3 labs
-    ├── module3/                # 3 State & Recomposition labs
-    ├── module4/                # Side-Effects Live Timeline
-    ├── module5/                # 3 Animations, Gestures & Canvas labs
-    └── module6/                # XML Cheatsheet, AndroidView Interop & Challenges
+├── ComposeScopeApp.kt          # Android Application + DataStore container
+├── MainActivity.kt             # Edge-to-edge Activity host
+└── AndroidPlatformServices.kt  # DataStore, ClipboardManager, real AndroidView interop
 ```
 
 ---
@@ -163,11 +165,17 @@ cd ComposeScope
 Open the project in Android Studio and click **Run**, or build via Gradle CLI:
 
 ```bash
-# Run unit tests
-./gradlew testDebugUnitTest
+# Run cross-platform unit tests
+./gradlew :shared:testAndroidHostTest
 
-# Assemble debug APK
-./gradlew assembleDebug
+# Assemble Android debug APK
+./gradlew :app:assembleDebug
+
+# Run Web/Wasm dev server locally
+./gradlew :shared:wasmJsBrowserDevelopmentRun
+
+# Build production Web/Wasm bundle
+./gradlew :shared:wasmJsBrowserDistribution
 ```
 
 On Windows PowerShell:
