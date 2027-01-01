@@ -13,7 +13,10 @@
   <img src="https://img.shields.io/badge/Kotlin-2.2-7F52FF?logo=kotlin&logoColor=white" alt="Kotlin" />
   <img src="https://img.shields.io/badge/Jetpack%20Compose-Material%203-4285F4?logo=jetpackcompose&logoColor=white" alt="Jetpack Compose" />
   <img src="https://img.shields.io/badge/Min%20SDK-24-3DDC84?logo=android&logoColor=white" alt="Min SDK 24" />
-  <img src="https://img.shields.io/badge/Status-v0.1%20MVP-0D9488" alt="v0.1 MVP" />
+  <img src="https://img.shields.io/badge/Status-v0.2-0D9488" alt="v0.2" />
+  <a href="LICENSE">
+    <img src="https://img.shields.io/badge/License-MIT-F59E0B" alt="MIT License" />
+  </a>
   <a href="https://github.com/Artem-SPb/ComposeScope/actions/workflows/ci-release.yml">
     <img src="https://github.com/Artem-SPb/ComposeScope/actions/workflows/ci-release.yml/badge.svg" alt="CI" />
   </a>
@@ -73,22 +76,37 @@ You do **not** need Android Studio just to use the sandbox:
 | Module | Labs | Target | Status |
 |---|---|---|---|
 | **1. Basics & Layout** | `Modifier Order Lab`, `Column / Row / Box`, `Text Lab`, `Image & Icon Lab`, `Button Gallery` | `v0.1 MVP` | ✅ Ready |
-| **2. Lists & Material 3** | `LazyColumn / Row / Grid`, Input Controls, `Scaffold / BottomSheet / Dialog / Snackbar`, `Material 3 Theme Lab` | `v0.2` | 🚧 Planned |
-| **3. State & Recomposition** | `remember` vs `rememberSaveable` (+ rotation simulator), `Recomposition Visualizer`, 3 Phases of Compose | `v0.2` | 🚧 Planned |
-| **4. Side-Effects** | `Side-Effects Live Timeline` (`LaunchedEffect`, `DisposableEffect`, `SideEffect`, `rememberCoroutineScope`) | `v0.2` | 🚧 Planned |
+| **2. Lists & Material 3** | `LazyColumn / Row / Grid`, Input Controls, `Scaffold / BottomSheet / Dialog / Snackbar`, `Material 3 Theme Lab` | `v0.2` | ✅ Ready |
+| **3. State & Recomposition** | `remember` vs `rememberSaveable` (+ rotation simulator), `Recomposition Visualizer`, 3 Phases of Compose | `v0.2` | ✅ Ready |
+| **4. Side-Effects** | `Side-Effects Live Timeline` (`LaunchedEffect`, `DisposableEffect`, `SideEffect`, `rememberCoroutineScope`) | `v0.2` | ✅ Ready |
 | **5. Animations, Gestures & Canvas** | `animate*AsState` (Spring vs Tween), `AnimatedVisibility/Content`, Gestures (`pointerInput`), `Canvas Lab` | `v1.0` | 🧭 Planned |
 | **6. Migration & Practice** | Interactive `XML → Compose` cheatsheet, `AndroidView` interop, *"Fix Compose"* mini-challenges | `v1.0` | 🧭 Planned |
 | **Web Demo (Optional)** | Browser sandbox powered by **Compose Multiplatform (Web / Wasm)** on GitHub Pages — zero installation | `post-v1.0` | 🌐 Exploring |
 
 ---
 
-## What's Inside Module 1 (`v0.1 MVP`)
+## What's Inside (`v0.2` — 13 Interactive Labs)
 
-- **Modifier Order Lab** — reorder `size`, `padding`, `clip`, `background`, `border`, and `clickable` step by step, test 6 classic trap presets (e.g. `padding → background` vs `background → padding`, `clickable → padding` vs `padding → clickable`), and observe real ripple boundaries.
+### Module 1 — Basics & Layout
+- **Modifier Order Lab** — reorder `size`, `padding`, `clip`, `background`, `border`, and `clickable` step by step, test 6 classic trap presets, and observe real ripple boundaries.
 - **Column / Row / Box Playground** — switch containers with live **Main Axis** & **Cross Axis** arrows (or 3×3 `Box` guides), explore `Arrangement`, `Alignment`, `Modifier.weight()`, and `matchParentSize()`.
-- **Text Lab** — adjust container width with dashed bounds to trigger wrapping and `TextOverflow.Ellipsis`, tweak font weight/family/spacing/line height, and toggle `buildAnnotatedString` (`SpanStyle`).
-- **Image & Icon Lab** — compare all 7 `ContentScale` modes (`Fit`, `Crop`, `FillBounds`, `FillWidth`, `FillHeight`, `Inside`, `None`) using a procedural 16:9 test landscape with corner markers and an aspect-check circle, plus `clip`, `alpha`, `ColorFilter.tint`, and an `Icon` playground.
-- **Button Gallery** — explore all 8 Material 3 buttons (`Button`, `FilledTonalButton`, `ElevatedButton`, `OutlinedButton`, `TextButton`, `IconButton`, `FAB`, `ExtendedFAB`) with custom shapes, accents, padding, and M3 usage tips.
+- **Text Lab** — adjust container width with dashed bounds to trigger wrapping and `TextOverflow.Ellipsis`, tweak typography, and toggle `buildAnnotatedString` (`SpanStyle`).
+- **Image & Icon Lab** — compare all 7 `ContentScale` modes using a procedural 16:9 test landscape with corner markers and an aspect-check circle, plus `clip`, `alpha`, `ColorFilter.tint`, and an `Icon` playground.
+- **Button Gallery** — explore all 8 Material 3 buttons with custom shapes, accents, padding, and M3 usage tips.
+
+### Module 2 — Lists & Material 3
+- **LazyColumn / Row / Grid** — compare `contentPadding` vs `Modifier.padding()` with a live dashed clipping guide, `GridCells.Fixed` vs `Adaptive`, and smooth scrolling.
+- **Input Controls** — `OutlinedTextField`/`TextField` (`isError`, password mask), `Switch`/`Checkbox`, `Slider`/`RangeSlider`, and multi-select `FilterChip`.
+- **Scaffold, Sheet, Dialog & Snackbar** — toggle Scaffold slots live and trigger real Material 3 `Snackbar`, `AlertDialog`, and `ModalBottomSheet` overlays.
+- **Material 3 Theme Lab** — swap 5 color palettes, local dark mode, `Shapes`, and `fontScale` (`0.85x–1.60x`) in real time.
+
+### Module 3 — State & Recomposition
+- **remember vs rememberSaveable** — side-by-side cards inside a simulated rotating screen so you literally see `remember` reset while `rememberSaveable` survives.
+- **Recomposition Visualizer** — flashing borders & live `R: N` counters comparing unoptimized vs optimized Scopes, `LazyColumn` `key`, and `derivedStateOf`.
+- **3 Phases of Compose** — live counters for `Composition`, `Layout`, and `Drawing` comparing `offset(dp)` vs `offset { }` vs `graphicsLayer { }`.
+
+### Module 4 — Side-Effects
+- **Side-Effects Live Timeline** — real-time color-coded event feed for `LaunchedEffect`, `DisposableEffect`/`onDispose`, `SideEffect`, and `rememberCoroutineScope`.
 
 ---
 
@@ -149,3 +167,29 @@ On Windows PowerShell:
 
 - 📘 [User Guide (English)](docs/USER_GUIDE.md)
 - 📕 [Руководство пользователя (Русский)](docs/USER_GUIDE.ru.md)
+
+---
+
+## Author & Contacts
+
+**Artem Shenin**
+
+<p>
+  <a href="https://github.com/Artem-SPb">
+    <img src="https://img.shields.io/badge/GitHub-Artem--SPb-181717?style=for-the-badge&logo=github&logoColor=white" alt="GitHub" />
+  </a>
+  &nbsp;
+  <a href="https://t.me/the_sun34">
+    <img src="https://img.shields.io/badge/Telegram-@the__sun34-26A5E4?style=for-the-badge&logo=telegram&logoColor=white" alt="Telegram" />
+  </a>
+  &nbsp;
+  <a href="https://www.linkedin.com/in/artemshenin/">
+    <img src="https://img.shields.io/badge/LinkedIn-artemshenin-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn" />
+  </a>
+</p>
+
+---
+
+## License
+
+This project is licensed under the **[MIT License](LICENSE)** — feel free to learn from it, fork it, and reuse the code snippets in your own apps.

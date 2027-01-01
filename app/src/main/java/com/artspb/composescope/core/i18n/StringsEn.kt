@@ -170,5 +170,9 @@ val StringsEn = AppStrings(
     btnHintText = "Text Button: low-emphasis actions like Cancel, Learn More, or dialogs.",
     btnHintIcon = "IconButton: compact action inside toolbars or cards without text.",
     btnHintFab = "FAB: primary floating action hovering above screen content.",
-    btnHintExtendedFab = "Extended FAB: primary floating action paired with a descriptive label."
+    btnHintExtendedFab = "Extended FAB: primary floating action paired with a descriptive label.",
+
+    m2 = Module2StringsEn,
+    m3 = Module3StringsEn,
+    m4 = Module4StringsEn
 )

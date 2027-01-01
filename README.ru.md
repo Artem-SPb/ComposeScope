@@ -13,7 +13,10 @@
   <img src="https://img.shields.io/badge/Kotlin-2.2-7F52FF?logo=kotlin&logoColor=white" alt="Kotlin" />
   <img src="https://img.shields.io/badge/Jetpack%20Compose-Material%203-4285F4?logo=jetpackcompose&logoColor=white" alt="Jetpack Compose" />
   <img src="https://img.shields.io/badge/Min%20SDK-24-3DDC84?logo=android&logoColor=white" alt="Min SDK 24" />
-  <img src="https://img.shields.io/badge/Статус-v0.1%20MVP-0D9488" alt="v0.1 MVP" />
+  <img src="https://img.shields.io/badge/Статус-v0.2-0D9488" alt="v0.2" />
+  <a href="LICENSE">
+    <img src="https://img.shields.io/badge/Лицензия-MIT-F59E0B" alt="Лицензия MIT" />
+  </a>
   <a href="https://github.com/Artem-SPb/ComposeScope/actions/workflows/ci-release.yml">
     <img src="https://github.com/Artem-SPb/ComposeScope/actions/workflows/ci-release.yml/badge.svg" alt="CI" />
   </a>
@@ -73,22 +76,37 @@
 | Модуль | Лаборатории | Версия | Статус |
 |---|---|---|---|
 | **1. Основы и вёрстка** | `Modifier Order Lab`, `Column / Row / Box`, `Text Lab`, `Image & Icon Lab`, `Button Gallery` | `v0.1 MVP` | ✅ Готово |
-| **2. Списки и Material 3** | `LazyColumn / Row / Grid`, контролы ввода, `Scaffold / BottomSheet / Dialog / Snackbar`, `Material 3 Theme Lab` | `v0.2` | 🚧 В плане |
-| **3. State и рекомпозиция** | `remember` vs `rememberSaveable` (+ симулятор поворота), `Recomposition Visualizer`, 3 фазы Compose | `v0.2` | 🚧 В плане |
-| **4. Side-эффекты** | `Side-Effects Live Timeline` (`LaunchedEffect`, `DisposableEffect`, `SideEffect`, `rememberCoroutineScope`) | `v0.2` | 🚧 В плане |
+| **2. Списки и Material 3** | `LazyColumn / Row / Grid`, контролы ввода, `Scaffold / BottomSheet / Dialog / Snackbar`, `Material 3 Theme Lab` | `v0.2` | ✅ Готово |
+| **3. State и рекомпозиция** | `remember` vs `rememberSaveable` (+ симулятор поворота), `Recomposition Visualizer`, 3 фазы Compose | `v0.2` | ✅ Готово |
+| **4. Side-эффекты** | `Side-Effects Live Timeline` (`LaunchedEffect`, `DisposableEffect`, `SideEffect`, `rememberCoroutineScope`) | `v0.2` | ✅ Готово |
 | **5. Анимации, жесты и Canvas** | `animate*AsState` (Spring vs Tween), `AnimatedVisibility/Content`, жесты (`pointerInput`), `Canvas Lab` | `v1.0` | 🧭 В плане |
 | **6. Миграция и практика** | Интерактивная шпаргалка `XML → Compose`, `AndroidView` interop, мини-челленджи «Почини Compose» | `v1.0` | 🧭 В плане |
 | **Web-версия (опционально)** | Интерактивная песочница прямо в браузере на **Compose Multiplatform (Web / Wasm)** через GitHub Pages | `после v1.0` | 🌐 В планах |
 
 ---
 
-## Что доступно в Модуле 1 (`v0.1 MVP`)
+## Что доступно в `v0.2` (13 интерактивных лабораторий)
 
-- **Modifier Order Lab** — меняй порядок `size`, `padding`, `clip`, `background`, `border` и `clickable` стрелками ↑ / ↓, проверяй 6 классических пресетов-ловушек (`padding → background` против `background → padding`, `clickable → padding` против `padding → clickable`) и смотри вживую, как меняется зона ripple.
-- **Column / Row / Box Playground** — переключай контейнеры с визуальными стрелками **Main Axis** и **Cross Axis** (или 3×3 сеткой для `Box`), изучай `Arrangement`, `Alignment`, `Modifier.weight()` и `matchParentSize()`.
-- **Text Lab** — сужай и расширяй контейнер с пунктирной рамкой, чтобы сразу видеть перенос строк и `TextOverflow.Ellipsis`, крути `fontSize`, `lineHeight`, `letterSpacing`, `FontWeight` и режим `buildAnnotatedString` (`SpanStyle`).
-- **Image & Icon Lab** — сравнивай все 7 режимов `ContentScale` (`Fit`, `Crop`, `FillBounds`, `FillWidth`, `FillHeight`, `Inside`, `None`) на процедурной 16:9 иллюстрации с угловыми маркерами и контрольным кругом, плюс `clip`, `alpha`, `ColorFilter.tint` и вкладка `Icon`.
-- **Button Gallery** — все 8 кнопок Material 3 (`Button`, `FilledTonalButton`, `ElevatedButton`, `OutlinedButton`, `TextButton`, `IconButton`, `FAB`, `ExtendedFAB`) с настройкой формы, акцента, отступов и подсказками по гайдлайнам M3.
+### Модуль 1 — Основы и вёрстка
+- **Modifier Order Lab** — меняй порядок `size`, `padding`, `clip`, `background`, `border` и `clickable` стрелками ↑ / ↓, проверяй 6 классических пресетов-ловушек и зону ripple.
+- **Column / Row / Box Playground** — визуальные стрелки **Main Axis** и **Cross Axis**, 3×3 сетка `Box`, `Arrangement`, `Alignment`, `Modifier.weight()` и `matchParentSize()`.
+- **Text Lab** — регулируемая ширина с пунктирной рамкой, перенос строк, `TextOverflow.Ellipsis` и `buildAnnotatedString` (`SpanStyle`).
+- **Image & Icon Lab** — все 7 режимов `ContentScale` на процедурной 16:9 иллюстрации с угловыми маркерами и контрольным кругом, плюс `clip`, `alpha`, `ColorFilter.tint` и вкладка `Icon`.
+- **Button Gallery** — все 8 кнопок Material 3 с настройкой формы, акцента, отступов и подсказками по гайдлайнам M3.
+
+### Модуль 2 — Списки и Material 3
+- **LazyColumn / Row / Grid** — сравнение `contentPadding` против `Modifier.padding()` с пунктирной границей обрезки, `GridCells.Fixed` vs `Adaptive`, плавный скролл.
+- **Контролы ввода** — `OutlinedTextField`/`TextField` (`isError`, маска пароля), `Switch`/`Checkbox`, `Slider`/`RangeSlider` и мультивыбор `FilterChip`.
+- **Scaffold, Sheet, Dialog & Snackbar** — переключение слотов `Scaffold` + реальные `Snackbar`, `AlertDialog` и `ModalBottomSheet`.
+- **Material 3 Theme Lab** — 5 палитр, локальный Dark-режим, `Shapes` и ползунок `fontScale` (`0.85x–1.60x`).
+
+### Модуль 3 — State и рекомпозиция
+- **remember vs rememberSaveable** — две карточки рядом + кнопка «Повернуть экран»: наглядно видно, как `remember` обнуляется, а `rememberSaveable` выживает.
+- **Recomposition Visualizer** — мигающие рамки + счётчики `R: N` для сравнения скоупов, `key` в `LazyColumn` и `derivedStateOf`.
+- **3 фазы Compose** — живые счётчики `Composition`, `Layout` и `Drawing` для `offset(dp)` vs `offset { }` vs `graphicsLayer { }`.
+
+### Модуль 4 — Side-эффекты
+- **Side-Effects Live Timeline** — живая цветная лента событий для `LaunchedEffect`, `DisposableEffect`/`onDispose`, `SideEffect` и `rememberCoroutineScope`.
 
 ---
 
@@ -149,3 +167,29 @@ cd ComposeScope
 
 - 📕 [Руководство пользователя (Русский)](docs/USER_GUIDE.ru.md)
 - 📘 [User Guide (English)](docs/USER_GUIDE.md)
+
+---
+
+## Автор и контакты
+
+**Артём Шенин**
+
+<p>
+  <a href="https://github.com/Artem-SPb">
+    <img src="https://img.shields.io/badge/GitHub-Artem--SPb-181717?style=for-the-badge&logo=github&logoColor=white" alt="GitHub" />
+  </a>
+  &nbsp;
+  <a href="https://t.me/the_sun34">
+    <img src="https://img.shields.io/badge/Telegram-@the__sun34-26A5E4?style=for-the-badge&logo=telegram&logoColor=white" alt="Telegram" />
+  </a>
+  &nbsp;
+  <a href="https://www.linkedin.com/in/artemshenin/">
+    <img src="https://img.shields.io/badge/LinkedIn-artemshenin-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn" />
+  </a>
+</p>
+
+---
+
+## Лицензия
+
+Проект распространяется под лицензией **[MIT License](LICENSE)** — код и сниппеты можно свободно изучать, форкать и использовать в своих проектах с указанием авторства.

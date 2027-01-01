@@ -158,7 +158,12 @@ data class AppStrings(
     val btnHintText: String,
     val btnHintIcon: String,
     val btnHintFab: String,
-    val btnHintExtendedFab: String
+    val btnHintExtendedFab: String,
+
+    // Модули 2, 3 и 4
+    val m2: Module2Strings,
+    val m3: Module3Strings,
+    val m4: Module4Strings
 )
 
 val LocalStrings = staticCompositionLocalOf<AppStrings> { StringsRu }

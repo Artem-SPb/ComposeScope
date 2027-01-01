@@ -8,6 +8,7 @@ import kotlinx.serialization.Serializable
 @Serializable
 data object HomeRoute
 
+// Модуль 1: Основы и вёрстка
 @Serializable
 data object ModifierOrderRoute
 
@@ -22,3 +23,30 @@ data object ImageIconLabRoute
 
 @Serializable
 data object ButtonGalleryRoute
+
+// Модуль 2: Списки и Material 3
+@Serializable
+data object LazyListsRoute
+
+@Serializable
+data object InputControlsRoute
+
+@Serializable
+data object OverlaysRoute
+
+@Serializable
+data object ThemeLabRoute
+
+// Модуль 3: State и рекомпозиция
+@Serializable
+data object RememberLabRoute
+
+@Serializable
+data object RecompositionLabRoute
+
+@Serializable
+data object PhasesLabRoute
+
+// Модуль 4: Side-эффекты
+@Serializable
+data object SideEffectsRoute
