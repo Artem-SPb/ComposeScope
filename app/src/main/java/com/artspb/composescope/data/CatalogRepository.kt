@@ -203,40 +203,36 @@ object CatalogRepository {
             titleEn = "Animations, Gestures & Canvas",
             descriptionRu = "Spring vs Tween, AnimatedVisibility, pointerInput и рисование на Canvas.",
             descriptionEn = "Spring vs Tween, AnimatedVisibility, pointerInput, and custom Canvas drawing.",
-            targetVersion = "v1.0",
             topics = listOf(
                 LabTopic(
-                    id = "m5_animations",
+                    id = LabIds.ANIMATIONS_LAB,
                     titleRu = "Animations Lab",
                     titleEn = "Animations Lab",
                     subtitleRu = "animate*AsState (Spring vs Tween), AnimatedVisibility/Content",
                     subtitleEn = "animate*AsState (Spring vs Tween), AnimatedVisibility/Content",
-                    keywords = listOf("animation", "spring", "tween", "animatedVisibility"),
+                    keywords = listOf("animation", "spring", "tween", "animatedVisibility", "animatedContent", "easing", "анимация"),
                     icon = Icons.Rounded.Animation,
-                    isAvailable = false,
-                    targetVersion = "v1.0"
+                    isAvailable = true
                 ),
                 LabTopic(
-                    id = "m5_gestures",
+                    id = LabIds.GESTURES_LAB,
                     titleRu = "Gestures Lab",
                     titleEn = "Gestures Lab",
-                    subtitleRu = "pointerInput, draggable и визуализация касаний",
-                    subtitleEn = "pointerInput, draggable & touch visualization",
-                    keywords = listOf("gestures", "pointerInput", "draggable", "touch"),
+                    subtitleRu = "pointerInput, detectTapGestures, draggable и координаты касаний",
+                    subtitleEn = "pointerInput, detectTapGestures, draggable & touch coordinates",
+                    keywords = listOf("gestures", "pointerInput", "draggable", "tap", "longPress", "drag", "жесты"),
                     icon = Icons.Rounded.TouchApp,
-                    isAvailable = false,
-                    targetVersion = "v1.0"
+                    isAvailable = true
                 ),
                 LabTopic(
-                    id = "m5_canvas",
+                    id = LabIds.CANVAS_LAB,
                     titleRu = "Canvas Lab",
                     titleEn = "Canvas Lab",
-                    subtitleRu = "Координаты, Path, Brush и кастомная графика",
-                    subtitleEn = "Coordinates, Path, Brush & custom graphics",
-                    keywords = listOf("canvas", "draw", "path", "brush"),
+                    subtitleRu = "Координаты (0,0), Arc, Path/Bezier, Brush и Stroke",
+                    subtitleEn = "Coordinates (0,0), Arc, Path/Bezier, Brush & Stroke",
+                    keywords = listOf("canvas", "draw", "path", "brush", "arc", "bezier", "графика"),
                     icon = Icons.Rounded.Draw,
-                    isAvailable = false,
-                    targetVersion = "v1.0"
+                    isAvailable = true
                 )
             )
         ),
@@ -246,40 +242,36 @@ object CatalogRepository {
             titleEn = "Migration & Practice",
             descriptionRu = "Шпаргалка XML → Compose, AndroidView interop и челленджи «Почини Compose».",
             descriptionEn = "XML → Compose cheatsheet, AndroidView interop, and 'Fix Compose' challenges.",
-            targetVersion = "v1.0",
             topics = listOf(
                 LabTopic(
-                    id = "m6_cheatsheet",
+                    id = LabIds.XML_CHEATSHEET,
                     titleRu = "XML → Compose шпаргалка",
                     titleEn = "XML → Compose Cheatsheet",
-                    subtitleRu = "Интерактивное сравнение с мгновенным поиском",
-                    subtitleEn = "Interactive side-by-side guide with instant search",
-                    keywords = listOf("xml", "migration", "view", "cheatsheet"),
+                    subtitleRu = "Интерактивное сравнение с мгновенным поиском и превью",
+                    subtitleEn = "Interactive side-by-side guide with search & live preview",
+                    keywords = listOf("xml", "migration", "view", "cheatsheet", "linearLayout", "recyclerView", "шпаргалка", "миграция"),
                     icon = Icons.AutoMirrored.Rounded.CompareArrows,
-                    isAvailable = false,
-                    targetVersion = "v1.0"
+                    isAvailable = true
                 ),
                 LabTopic(
-                    id = "m6_interop",
+                    id = LabIds.ANDROID_VIEW_INTEROP,
                     titleRu = "AndroidView Interop",
                     titleEn = "AndroidView Interop",
-                    subtitleRu = "Встраивание классических View внутрь Compose",
-                    subtitleEn = "Embedding classic Android Views inside Compose",
-                    keywords = listOf("androidView", "interop", "legacy"),
+                    subtitleRu = "SeekBar, RatingBar и HTML TextView внутри Compose (factory vs update)",
+                    subtitleEn = "SeekBar, RatingBar & HTML TextView inside Compose (factory vs update)",
+                    keywords = listOf("androidView", "interop", "legacy", "seekBar", "ratingBar", "view"),
                     icon = Icons.Rounded.GridView,
-                    isAvailable = false,
-                    targetVersion = "v1.0"
+                    isAvailable = true
                 ),
                 LabTopic(
-                    id = "m6_challenges",
+                    id = LabIds.FIX_CHALLENGES,
                     titleRu = "Челленджи «Почини Compose»",
                     titleEn = "'Fix Compose' Challenges",
-                    subtitleRu = "Найди и исправь типичные баги Compose на практике",
-                    subtitleEn = "Spot and fix common Compose pitfalls hands-on",
-                    keywords = listOf("challenge", "quiz", "fix", "practice"),
+                    subtitleRu = "6 реальных багов Jetpack Compose — найди и исправь на практике",
+                    subtitleEn = "6 real Jetpack Compose bugs — spot and fix them hands-on",
+                    keywords = listOf("challenge", "quiz", "fix", "practice", "bug", "челлендж", "практика"),
                     icon = Icons.Rounded.Build,
-                    isAvailable = false,
-                    targetVersion = "v1.0"
+                    isAvailable = true
                 )
             )
         )

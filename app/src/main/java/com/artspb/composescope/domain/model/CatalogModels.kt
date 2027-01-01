@@ -26,6 +26,16 @@ object LabIds {
 
     // Модуль 4: Side-эффекты
     const val SIDE_EFFECTS = "m4_timeline"
+
+    // Модуль 5: Анимации, жесты и Canvas
+    const val ANIMATIONS_LAB = "m5_animations"
+    const val GESTURES_LAB = "m5_gestures"
+    const val CANVAS_LAB = "m5_canvas"
+
+    // Модуль 6: Миграция и практика
+    const val XML_CHEATSHEET = "m6_cheatsheet"
+    const val ANDROID_VIEW_INTEROP = "m6_interop"
+    const val FIX_CHALLENGES = "m6_challenges"
 }
 
 /**
