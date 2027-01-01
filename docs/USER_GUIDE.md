@@ -33,10 +33,10 @@ All labs share the same unified workspace designed around **Tweak → See → Un
 2. **Pinned Preview Stage (Top ~40%)**
    - Always stays visible while you scroll controls below, so every slider move or chip tap gives immediate visual feedback.
    - Displays helpful badges (click counters, dimensions, container type) and visual overlays (dashed bounds, Main/Cross axes).
-3. **Workspace View Switcher (`All` | `Controls` | `Code`)**
-   - **`All`** *(default)* — shows controls followed directly by `LiveCodeCard` in one scrollable panel.
-   - **`Controls`** — hides the code card when you want maximum space for controls.
-   - **`Code`** — expands `LiveCodeCard` across the entire lower half so you can inspect and copy longer snippets comfortably.
+3. **Three Workspace Tabs (`Theory` | `Settings` | `Code`)**
+   - **`Theory`** — concise concept overview and 3 hands-on steps ("Try this right now") with a quick button to jump into Settings. Opens by default on uncompleted labs.
+   - **`Settings`** — trap presets, sliders, switches, and chips to manipulate the live preview stage.
+   - **`Code`** — full-height `LiveCodeCard` with Kotlin syntax highlighting that updates automatically as you tweak Settings.
 4. **LiveCodeCard**
    - Syntax-highlighted Kotlin/Compose code with line numbers, text selection, and horizontal scroll.
    - Tap **Copy** to put the snippet straight onto your clipboard (confirmed with a green **Copied!** state).

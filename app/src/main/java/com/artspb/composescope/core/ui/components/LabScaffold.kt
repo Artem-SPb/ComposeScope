@@ -3,15 +3,12 @@ package com.artspb.composescope.core.ui.components
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
-import androidx.compose.foundation.layout.PaddingValues
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
@@ -42,14 +39,13 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.artspb.composescope.core.i18n.LocalStrings
 
-private enum class LabBottomMode { BOTH, CONTROLS, CODE }
+private enum class LabTab { THEORY, SETTINGS, CODE }
 
 /**
  * Единый каркас экрана лаборатории:
- * 1. Сверху всегда закреплена живая сцена (Preview Stage), чтобы результат был виден
- *    в момент вращения контролов.
- * 2. Под сценой — удобный переключатель «Всё / Контролы / Код».
- * 3. В нижней прокручиваемой области — контролы и LiveCodeCard.
+ * 1. Сверху закреплена живая сцена (Preview Stage), всегда на виду.
+ * 2. Под сценой — 3 понятные вкладки: «Теория | Настройки | Код».
+ *    Для ещё не изученной темы открываю «Теорию», а для изученной — сразу «Настройки».
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -66,7 +62,8 @@ fun LabScaffold(
     controlsContent: @Composable ColumnScope.() -> Unit
 ) {
     val strings = LocalStrings.current
-    var mode by rememberSaveable { mutableStateOf(LabBottomMode.BOTH) }
+    val initialTab = if (theory != null && !isCompleted) LabTab.THEORY else LabTab.SETTINGS
+    var activeTab by rememberSaveable { mutableStateOf(initialTab) }
 
     Scaffold(
         topBar = {
@@ -139,23 +136,33 @@ fun LabScaffold(
 
             Spacer(Modifier.height(10.dp))
 
-            // Переключатель нижней панели
-            val modes = LabBottomMode.entries
-            val labels = listOf(strings.tabBoth, strings.tabControls, strings.tabCode)
+            // 3 раздельные вкладки: Теория | Настройки | Код
+            val tabs = if (theory != null) {
+                listOf(
+                    LabTab.THEORY to strings.tabTheory,
+                    LabTab.SETTINGS to strings.tabSettings,
+                    LabTab.CODE to strings.tabCode
+                )
+            } else {
+                listOf(
+                    LabTab.SETTINGS to strings.tabSettings,
+                    LabTab.CODE to strings.tabCode
+                )
+            }
             SingleChoiceSegmentedButtonRow(modifier = Modifier.fillMaxWidth()) {
-                modes.forEachIndexed { index, item ->
+                tabs.forEachIndexed { index, (tab, label) ->
                     SegmentedButton(
-                        selected = mode == item,
-                        onClick = { mode = item },
-                        shape = SegmentedButtonDefaults.itemShape(index = index, count = modes.size),
-                        label = { Text(labels[index], style = MaterialTheme.typography.labelMedium) }
+                        selected = activeTab == tab,
+                        onClick = { activeTab = tab },
+                        shape = SegmentedButtonDefaults.itemShape(index = index, count = tabs.size),
+                        label = { Text(label, style = MaterialTheme.typography.labelMedium) }
                     )
                 }
             }
 
             Spacer(Modifier.height(10.dp))
 
-            // Прокручиваемая рабочая зона (контролы + код)
+            // Контент выбранной вкладки
             Column(
                 modifier = Modifier
                     .weight(1f)
@@ -163,17 +170,22 @@ fun LabScaffold(
                     .verticalScroll(rememberScrollState()),
                 verticalArrangement = Arrangement.spacedBy(12.dp)
             ) {
-                if (mode == LabBottomMode.BOTH || mode == LabBottomMode.CONTROLS) {
-                    if (theory != null) {
-                        TheoryGuideCard(
-                            theory = theory,
-                            trySteps = trySteps
-                        )
+                when (activeTab) {
+                    LabTab.THEORY -> {
+                        if (theory != null) {
+                            TheoryGuideCard(
+                                theory = theory,
+                                trySteps = trySteps,
+                                onOpenSettings = { activeTab = LabTab.SETTINGS }
+                            )
+                        }
                     }
-                    controlsContent()
-                }
-                if (mode == LabBottomMode.BOTH || mode == LabBottomMode.CODE) {
-                    LiveCodeCard(code = liveCode)
+                    LabTab.SETTINGS -> {
+                        controlsContent()
+                    }
+                    LabTab.CODE -> {
+                        LiveCodeCard(code = liveCode)
+                    }
                 }
                 Spacer(Modifier.height(20.dp))
             }
