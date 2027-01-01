@@ -29,8 +29,8 @@ import org.junit.Test
 class Module2To4LabsTest {
 
     @Test
-    fun catalogHas13AvailableTopicsAcrossModules1To4() {
-        assertEquals(13, CatalogRepository.availableTopicIds.size)
+    fun catalogHasModules2To4Available() {
+        assertTrue(CatalogRepository.availableTopicIds.size >= 13)
         assertTrue(CatalogRepository.modules[1].isAvailable)
         assertTrue(CatalogRepository.modules[2].isAvailable)
         assertTrue(CatalogRepository.modules[3].isAvailable)

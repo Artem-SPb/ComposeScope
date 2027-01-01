@@ -26,7 +26,7 @@ When you launch **ComposeScope**, you land on the main catalog screen:
 - **Theme Switch** — icon right next to the language button. Cycles through **System → Light → Dark** and saves your choice automatically.
 - **Learning Progress Card** — displays how many available labs you have completed and fills the progress bar as you mark topics done.
 - **Search Bar** — filters the 6 modules in real time. You can type in English or Russian, or search by Compose API names such as `padding`, `ripple`, `weight`, `ellipsis`, `ContentScale`, or `FAB`.
-- **Module List** — Modules 1–4 (*Basics & Layout*, *Lists & Material 3*, *State & Recomposition*, *Side-Effects* — **13 interactive labs**) are ready in `v0.2`. Modules 5–6 preview labs planned for `v1.0`.
+- **Module List** — All 6 modules (**19 interactive labs**) are fully unlocked in `v1.0.0`, from layout fundamentals to animations, Canvas, XML migration, and bug-fixing challenges.
 
 ---
 

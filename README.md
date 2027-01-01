@@ -13,7 +13,7 @@
   <img src="https://img.shields.io/badge/Kotlin-2.2-7F52FF?logo=kotlin&logoColor=white" alt="Kotlin" />
   <img src="https://img.shields.io/badge/Jetpack%20Compose-Material%203-4285F4?logo=jetpackcompose&logoColor=white" alt="Jetpack Compose" />
   <img src="https://img.shields.io/badge/Min%20SDK-24-3DDC84?logo=android&logoColor=white" alt="Min SDK 24" />
-  <img src="https://img.shields.io/badge/Status-v0.2-0D9488" alt="v0.2" />
+  <img src="https://img.shields.io/badge/Version-v1.0.0-0D9488" alt="v1.0.0" />
   <a href="LICENSE">
     <img src="https://img.shields.io/badge/License-MIT-F59E0B" alt="MIT License" />
   </a>
@@ -79,13 +79,13 @@ You do **not** need Android Studio just to use the sandbox:
 | **2. Lists & Material 3** | `LazyColumn / Row / Grid`, Input Controls, `Scaffold / BottomSheet / Dialog / Snackbar`, `Material 3 Theme Lab` | `v0.2` | ✅ Ready |
 | **3. State & Recomposition** | `remember` vs `rememberSaveable` (+ rotation simulator), `Recomposition Visualizer`, 3 Phases of Compose | `v0.2` | ✅ Ready |
 | **4. Side-Effects** | `Side-Effects Live Timeline` (`LaunchedEffect`, `DisposableEffect`, `SideEffect`, `rememberCoroutineScope`) | `v0.2` | ✅ Ready |
-| **5. Animations, Gestures & Canvas** | `animate*AsState` (Spring vs Tween), `AnimatedVisibility/Content`, Gestures (`pointerInput`), `Canvas Lab` | `v1.0` | 🧭 Planned |
-| **6. Migration & Practice** | Interactive `XML → Compose` cheatsheet, `AndroidView` interop, *"Fix Compose"* mini-challenges | `v1.0` | 🧭 Planned |
+| **5. Animations, Gestures & Canvas** | `animate*AsState` (Spring vs Tween), `AnimatedVisibility/Content`, Gestures (`pointerInput`), `Canvas Lab` | `v1.0` | ✅ Ready |
+| **6. Migration & Practice** | Interactive `XML → Compose` cheatsheet, `AndroidView` interop, *"Fix Compose"* mini-challenges | `v1.0` | ✅ Ready |
 | **Web Demo (Optional)** | Browser sandbox powered by **Compose Multiplatform (Web / Wasm)** on GitHub Pages — zero installation | `post-v1.0` | 🌐 Exploring |
 
 ---
 
-## What's Inside (`v0.2` — 13 Interactive Labs)
+## What's Inside (`v1.0.0` — All 6 Modules, 19 Interactive Labs)
 
 ### Module 1 — Basics & Layout
 - **Modifier Order Lab** — reorder `size`, `padding`, `clip`, `background`, `border`, and `clickable` step by step, test 6 classic trap presets, and observe real ripple boundaries.
@@ -108,6 +108,16 @@ You do **not** need Android Studio just to use the sandbox:
 ### Module 4 — Side-Effects
 - **Side-Effects Live Timeline** — real-time color-coded event feed for `LaunchedEffect`, `DisposableEffect`/`onDispose`, `SideEffect`, and `rememberCoroutineScope`.
 
+### Module 5 — Animations, Gestures & Canvas
+- **Animations Lab** — side-by-side **Spring vs Tween** race (`DampingRatio`, `Stiffness`, `Easing`), plus `AnimatedVisibility` and `AnimatedContent`.
+- **Gestures Lab** — live touch ripple markers for `detectTapGestures` (Tap / DoubleTap / LongPress) and 2D/horizontal `Drag` with optional spring return.
+- **Canvas Lab** — visible `(0,0) → X, Y` coordinate axes with `Shapes`, `Arc / Progress Ring`, `Path / Bezier Wave`, and `Brush` gradients.
+
+### Module 6 — Migration & Practice
+- **XML → Compose Cheatsheet** — searchable 12-pattern side-by-side guide (`LinearLayout`, `RecyclerView`, `margin`, `GONE`, `ShapeDrawable`, etc.) with instant copyable Compose snippets.
+- **AndroidView Interop** — real `SeekBar`, `RatingBar`, and HTML `TextView` embedded inside Compose with live `factory` vs `update` call counters.
+- **'Fix Compose' Challenges** — 6 interactive real-world Jetpack Compose bug challenges with instant feedback, explanations, and clean fixes.
+
 ---
 
 ## Project Structure
@@ -127,7 +137,12 @@ app/src/main/java/com/artspb/composescope/
 ├── navigation/                 # Type-safe @Serializable routes & NavHost
 └── feature/
     ├── home/                   # AppViewModel & HomeScreen catalog
-    └── module1/                # 5 interactive Basics & Layout labs
+    ├── module1/                # 5 Basics & Layout labs
+    ├── module2/                # 4 Lists & Material 3 labs
+    ├── module3/                # 3 State & Recomposition labs
+    ├── module4/                # Side-Effects Live Timeline
+    ├── module5/                # 3 Animations, Gestures & Canvas labs
+    └── module6/                # XML Cheatsheet, AndroidView Interop & Challenges
 ```
 
 ---

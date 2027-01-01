@@ -13,7 +13,7 @@
   <img src="https://img.shields.io/badge/Kotlin-2.2-7F52FF?logo=kotlin&logoColor=white" alt="Kotlin" />
   <img src="https://img.shields.io/badge/Jetpack%20Compose-Material%203-4285F4?logo=jetpackcompose&logoColor=white" alt="Jetpack Compose" />
   <img src="https://img.shields.io/badge/Min%20SDK-24-3DDC84?logo=android&logoColor=white" alt="Min SDK 24" />
-  <img src="https://img.shields.io/badge/Статус-v0.2-0D9488" alt="v0.2" />
+  <img src="https://img.shields.io/badge/Версия-v1.0.0-0D9488" alt="v1.0.0" />
   <a href="LICENSE">
     <img src="https://img.shields.io/badge/Лицензия-MIT-F59E0B" alt="Лицензия MIT" />
   </a>
@@ -79,13 +79,13 @@
 | **2. Списки и Material 3** | `LazyColumn / Row / Grid`, контролы ввода, `Scaffold / BottomSheet / Dialog / Snackbar`, `Material 3 Theme Lab` | `v0.2` | ✅ Готово |
 | **3. State и рекомпозиция** | `remember` vs `rememberSaveable` (+ симулятор поворота), `Recomposition Visualizer`, 3 фазы Compose | `v0.2` | ✅ Готово |
 | **4. Side-эффекты** | `Side-Effects Live Timeline` (`LaunchedEffect`, `DisposableEffect`, `SideEffect`, `rememberCoroutineScope`) | `v0.2` | ✅ Готово |
-| **5. Анимации, жесты и Canvas** | `animate*AsState` (Spring vs Tween), `AnimatedVisibility/Content`, жесты (`pointerInput`), `Canvas Lab` | `v1.0` | 🧭 В плане |
-| **6. Миграция и практика** | Интерактивная шпаргалка `XML → Compose`, `AndroidView` interop, мини-челленджи «Почини Compose» | `v1.0` | 🧭 В плане |
+| **5. Анимации, жесты и Canvas** | `animate*AsState` (Spring vs Tween), `AnimatedVisibility/Content`, жесты (`pointerInput`), `Canvas Lab` | `v1.0` | ✅ Готово |
+| **6. Миграция и практика** | Интерактивная шпаргалка `XML → Compose`, `AndroidView` interop, мини-челленджи «Почини Compose» | `v1.0` | ✅ Готово |
 | **Web-версия (опционально)** | Интерактивная песочница прямо в браузере на **Compose Multiplatform (Web / Wasm)** через GitHub Pages | `после v1.0` | 🌐 В планах |
 
 ---
 
-## Что доступно в `v0.2` (13 интерактивных лабораторий)
+## Что доступно в `v1.0.0` (все 6 модулей, 19 интерактивных лабораторий)
 
 ### Модуль 1 — Основы и вёрстка
 - **Modifier Order Lab** — меняй порядок `size`, `padding`, `clip`, `background`, `border` и `clickable` стрелками ↑ / ↓, проверяй 6 классических пресетов-ловушек и зону ripple.
@@ -108,6 +108,16 @@
 ### Модуль 4 — Side-эффекты
 - **Side-Effects Live Timeline** — живая цветная лента событий для `LaunchedEffect`, `DisposableEffect`/`onDispose`, `SideEffect` и `rememberCoroutineScope`.
 
+### Модуль 5 — Анимации, жесты и Canvas
+- **Animations Lab** — гонка **Spring vs Tween** (`DampingRatio`, `Stiffness`, `Easing`), а также `AnimatedVisibility` и `AnimatedContent`.
+- **Gestures Lab** — визуальные круги в точке касания для `detectTapGestures` (Tap / DoubleTap / LongPress) и перетаскивание 2D / Horizontal с пружинным возвратом.
+- **Canvas Lab** — наглядные оси координат `(0,0) → X, Y`, `Shapes`, `Arc / Progress Ring`, `Path / Bezier Wave` и градиенты `Brush`.
+
+### Модуль 6 — Миграция и практика
+- **Шпаргалка «XML → Compose»** — 12 самых частых паттернов миграции (`LinearLayout`, `RecyclerView`, `margin`, `GONE`, `ShapeDrawable` и др.) с поиском и готовыми сниппетами.
+- **AndroidView Interop** — настоящие `SeekBar`, `RatingBar` и HTML `TextView` внутри Compose с живыми счётчиками `factory` vs `update`.
+- **Челленджи «Почини Compose»** — 6 практических задач на поиск реальных багов Jetpack Compose с разбором и исправленным кодом.
+
 ---
 
 ## Структура проекта
@@ -127,7 +137,12 @@ app/src/main/java/com/artspb/composescope/
 ├── navigation/                 # Типобезопасные @Serializable маршруты и NavHost
 └── feature/
     ├── home/                   # AppViewModel и главный каталог HomeScreen
-    └── module1/                # 5 интерактивных лабораторий Модуля 1
+    ├── module1/                # 5 лабораторий «Основы и вёрстка»
+    ├── module2/                # 4 лаборатории «Списки и Material 3»
+    ├── module3/                # 3 лаборатории «State и рекомпозиция»
+    ├── module4/                # Side-Effects Live Timeline
+    ├── module5/                # 3 лаборатории «Анимации, жесты и Canvas»
+    └── module6/                # Шпаргалка XML → Compose, AndroidView и челленджи
 ```
 
 ---
