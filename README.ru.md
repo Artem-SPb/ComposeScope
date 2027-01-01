@@ -1,0 +1,125 @@
+<p align="center">
+  🌐 <a href="README.md">English</a> &nbsp;|&nbsp; <strong>Русский</strong>
+</p>
+
+<h1 align="center">ComposeScope</h1>
+
+<p align="center">
+  <strong>Интерактивный визуальный тренажёр-песочница для изучения Jetpack Compose</strong><br/>
+  Написан на 100% Jetpack Compose и Material 3
+</p>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/Kotlin-2.2-7F52FF?logo=kotlin&logoColor=white" alt="Kotlin" />
+  <img src="https://img.shields.io/badge/Jetpack%20Compose-Material%203-4285F4?logo=jetpackcompose&logoColor=white" alt="Jetpack Compose" />
+  <img src="https://img.shields.io/badge/Min%20SDK-24-3DDC84?logo=android&logoColor=white" alt="Min SDK 24" />
+  <img src="https://img.shields.io/badge/Статус-v0.1%20MVP-0D9488" alt="v0.1 MVP" />
+</p>
+
+---
+
+## Концепция продукта
+
+**ComposeScope** создан для визуального изучения Jetpack Compose по формуле:
+
+> **Покрутил → Увидел → Понял → Скопировал код**
+
+Каждый экран лаборатории состоит из трёх синхронизированных частей:
+1. **Живая сцена (`PreviewStageBox`)** — закреплена сверху на инженерной сетке с визуальными подсказками (оси, пунктирные границы, счётчики нажатий, пропорции).
+2. **Интерактивные контролы** — ползунки, чипы, переключатели, перестановка порядка `Modifier`'ов и готовые пресеты-ловушки.
+3. **Живой Kotlin-код (`LiveCodeCard`)** — сниппет с подсветкой синтаксиса, мгновенно меняющийся от любого контрола, + кнопка **Копировать** в один тап.
+
+📖 **Как пользоваться приложением?** Подробная инструкция: **[Руководство пользователя (RU)](docs/USER_GUIDE.ru.md)** | **[User Guide (EN)](docs/USER_GUIDE.md)**.
+
+---
+
+## Ключевые возможности
+
+- **Мгновенная смена языка (`RU` ↔ `EN`)** прямо внутри приложения без перезапуска экрана.
+- **Переключение темы (`System / Light / Dark`)** в фирменной палитре Material 3 с сохранением выбора.
+- **Трекер прогресса обучения** — отмечай изученные лаборатории и отслеживай общий прогресс в каталоге (хранится в DataStore Preferences).
+- **Двуязычный поиск по темам** — ищет по названиям, описаниям и ключевым словам (`padding`, `ripple`, `weight`, `ellipsis`, `ContentScale`, `вёрстка` и др.).
+- **Чистая архитектура** — MVVM / Unidirectional Data Flow, типобезопасная Navigation Compose (`kotlinx.serialization`) и понятный manual DI без лишней сложности.
+
+---
+
+## Программа и дорожная карта
+
+| Модуль | Лаборатории | Версия | Статус |
+|---|---|---|---|
+| **1. Основы и вёрстка** | `Modifier Order Lab`, `Column / Row / Box`, `Text Lab`, `Image & Icon Lab`, `Button Gallery` | `v0.1 MVP` | ✅ Готово |
+| **2. Списки и Material 3** | `LazyColumn / Row / Grid`, контролы ввода, `Scaffold / BottomSheet / Dialog / Snackbar`, `Material 3 Theme Lab` | `v0.2` | 🚧 В плане |
+| **3. State и рекомпозиция** | `remember` vs `rememberSaveable` (+ симулятор поворота), `Recomposition Visualizer`, 3 фазы Compose | `v0.2` | 🚧 В плане |
+| **4. Side-эффекты** | `Side-Effects Live Timeline` (`LaunchedEffect`, `DisposableEffect`, `SideEffect`, `rememberCoroutineScope`) | `v0.2` | 🚧 В плане |
+| **5. Анимации, жесты и Canvas** | `animate*AsState` (Spring vs Tween), `AnimatedVisibility/Content`, жесты (`pointerInput`), `Canvas Lab` | `v1.0` | 🧭 В плане |
+| **6. Миграция и практика** | Интерактивная шпаргалка `XML → Compose`, `AndroidView` interop, мини-челленджи «Почини Compose» | `v1.0` | 🧭 В плане |
+
+---
+
+## Что доступно в Модуле 1 (`v0.1 MVP`)
+
+- **Modifier Order Lab** — меняй порядок `size`, `padding`, `clip`, `background`, `border` и `clickable` стрелками ↑ / ↓, проверяй 6 классических пресетов-ловушек (`padding → background` против `background → padding`, `clickable → padding` против `padding → clickable`) и смотри вживую, как меняется зона ripple.
+- **Column / Row / Box Playground** — переключай контейнеры с визуальными стрелками **Main Axis** и **Cross Axis** (или 3×3 сеткой для `Box`), изучай `Arrangement`, `Alignment`, `Modifier.weight()` и `matchParentSize()`.
+- **Text Lab** — сужай и расширяй контейнер с пунктирной рамкой, чтобы сразу видеть перенос строк и `TextOverflow.Ellipsis`, крути `fontSize`, `lineHeight`, `letterSpacing`, `FontWeight` и режим `buildAnnotatedString` (`SpanStyle`).
+- **Image & Icon Lab** — сравнивай все 7 режимов `ContentScale` (`Fit`, `Crop`, `FillBounds`, `FillWidth`, `FillHeight`, `Inside`, `None`) на процедурной 16:9 иллюстрации с угловыми маркерами и контрольным кругом, плюс `clip`, `alpha`, `ColorFilter.tint` и вкладка `Icon`.
+- **Button Gallery** — все 8 кнопок Material 3 (`Button`, `FilledTonalButton`, `ElevatedButton`, `OutlinedButton`, `TextButton`, `IconButton`, `FAB`, `ExtendedFAB`) с настройкой формы, акцента, отступов и подсказками по гайдлайнам M3.
+
+---
+
+## Структура проекта
+
+```text
+app/src/main/java/com/artspb/composescope/
+├── ComposeScopeApp.kt          # Application + AppContainer (manual DI)
+├── MainActivity.kt             # Edge-to-edge хост, тема и провайдер LocalStrings
+├── domain/model/               # AppLanguage, ThemeMode, LabModule, LabTopic
+├── data/                       # PreferencesRepository (DataStore), CatalogRepository
+├── core/
+│   ├── i18n/                   # AppStrings, StringsRu, StringsEn
+│   ├── code/                   # KotlinSyntaxHighlighter (лёгкий лексер без библиотек)
+│   └── ui/
+│       ├── theme/              # Фирменная палитра M3 Light/Dark, типографика, формы
+│       └── components/         # LabScaffold, PreviewStageBox, LiveCodeCard, контролы
+├── navigation/                 # Типобезопасные @Serializable маршруты и NavHost
+└── feature/
+    ├── home/                   # AppViewModel и главный каталог HomeScreen
+    └── module1/                # 5 интерактивных лабораторий Модуля 1
+```
+
+---
+
+## Быстрый старт
+
+### Требования
+- Актуальная Android Studio (JDK 17+ / встроенный JBR)
+- Android SDK 37 (`minSdk = 24`)
+
+### Сборка и запуск
+
+```bash
+git clone https://github.com/Artem-SPb/ComposeScope.git
+cd ComposeScope
+```
+
+Открой проект в Android Studio и нажми **Run**, либо собери через Gradle:
+
+```bash
+# Запуск unit-тестов
+./gradlew testDebugUnitTest
+
+# Сборка debug APK
+./gradlew assembleDebug
+```
+
+В Windows PowerShell:
+
+```powershell
+.\gradlew.bat testDebugUnitTest assembleDebug
+```
+
+---
+
+## Документация
+
+- 📕 [Руководство пользователя (Русский)](docs/USER_GUIDE.ru.md)
+- 📘 [User Guide (English)](docs/USER_GUIDE.md)

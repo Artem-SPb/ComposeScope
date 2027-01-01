@@ -1,0 +1,125 @@
+<p align="center">
+  🌐 <strong>English</strong> &nbsp;|&nbsp; <a href="README.ru.md">Русский</a>
+</p>
+
+<h1 align="center">ComposeScope</h1>
+
+<p align="center">
+  <strong>Interactive visual sandbox for learning Jetpack Compose</strong><br/>
+  Built 100% with Jetpack Compose &amp; Material 3
+</p>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/Kotlin-2.2-7F52FF?logo=kotlin&logoColor=white" alt="Kotlin" />
+  <img src="https://img.shields.io/badge/Jetpack%20Compose-Material%203-4285F4?logo=jetpackcompose&logoColor=white" alt="Jetpack Compose" />
+  <img src="https://img.shields.io/badge/Min%20SDK-24-3DDC84?logo=android&logoColor=white" alt="Min SDK 24" />
+  <img src="https://img.shields.io/badge/Status-v0.1%20MVP-0D9488" alt="v0.1 MVP" />
+</p>
+
+---
+
+## Core Concept
+
+**ComposeScope** is designed for visual learners around a simple loop:
+
+> **Tweak → See → Understand → Copy Code**
+
+Every interactive lab screen combines three synchronized parts:
+1. **Live Preview Stage** — pinned at the top over an engineering grid with visual guides (axes, bounds, tap counters, aspect ratios).
+2. **Interactive Controls** — sliders, chips, switches, modifier chain reordering, and classic pitfall presets.
+3. **Live Kotlin Code (`LiveCodeCard`)** — syntax-highlighted Jetpack Compose snippet that updates on every tweak, with one-tap **Copy**.
+
+📖 **New here?** Read the step-by-step **[User Guide (EN)](docs/USER_GUIDE.md)** | **[Руководство пользователя (RU)](docs/USER_GUIDE.ru.md)**.
+
+---
+
+## Highlights
+
+- **Instant In-App Localization (`RU` ↔ `EN`)** — switches language on the fly without restarting the Activity.
+- **Theme Switcher** — cycles between `System`, `Light`, and `Dark` Material 3 themes with persisted preferences.
+- **Learning Progress Tracker** — mark labs as completed and track your progress across the catalog (saved via DataStore Preferences).
+- **Bilingual Instant Search** — search topics by title, description, or Compose keywords (`padding`, `ripple`, `weight`, `ellipsis`, `ContentScale`, etc.) in either language.
+- **Clean Architecture** — MVVM / Unidirectional Data Flow, type-safe Navigation Compose routes (`kotlinx.serialization`), and clean manual DI without unnecessary boilerplate.
+
+---
+
+## Curriculum & Roadmap
+
+| Module | Labs | Target | Status |
+|---|---|---|---|
+| **1. Basics & Layout** | `Modifier Order Lab`, `Column / Row / Box`, `Text Lab`, `Image & Icon Lab`, `Button Gallery` | `v0.1 MVP` | ✅ Ready |
+| **2. Lists & Material 3** | `LazyColumn / Row / Grid`, Input Controls, `Scaffold / BottomSheet / Dialog / Snackbar`, `Material 3 Theme Lab` | `v0.2` | 🚧 Planned |
+| **3. State & Recomposition** | `remember` vs `rememberSaveable` (+ rotation simulator), `Recomposition Visualizer`, 3 Phases of Compose | `v0.2` | 🚧 Planned |
+| **4. Side-Effects** | `Side-Effects Live Timeline` (`LaunchedEffect`, `DisposableEffect`, `SideEffect`, `rememberCoroutineScope`) | `v0.2` | 🚧 Planned |
+| **5. Animations, Gestures & Canvas** | `animate*AsState` (Spring vs Tween), `AnimatedVisibility/Content`, Gestures (`pointerInput`), `Canvas Lab` | `v1.0` | 🧭 Planned |
+| **6. Migration & Practice** | Interactive `XML → Compose` cheatsheet, `AndroidView` interop, *"Fix Compose"* mini-challenges | `v1.0` | 🧭 Planned |
+
+---
+
+## What's Inside Module 1 (`v0.1 MVP`)
+
+- **Modifier Order Lab** — reorder `size`, `padding`, `clip`, `background`, `border`, and `clickable` step by step, test 6 classic trap presets (e.g. `padding → background` vs `background → padding`, `clickable → padding` vs `padding → clickable`), and observe real ripple boundaries.
+- **Column / Row / Box Playground** — switch containers with live **Main Axis** & **Cross Axis** arrows (or 3×3 `Box` guides), explore `Arrangement`, `Alignment`, `Modifier.weight()`, and `matchParentSize()`.
+- **Text Lab** — adjust container width with dashed bounds to trigger wrapping and `TextOverflow.Ellipsis`, tweak font weight/family/spacing/line height, and toggle `buildAnnotatedString` (`SpanStyle`).
+- **Image & Icon Lab** — compare all 7 `ContentScale` modes (`Fit`, `Crop`, `FillBounds`, `FillWidth`, `FillHeight`, `Inside`, `None`) using a procedural 16:9 test landscape with corner markers and an aspect-check circle, plus `clip`, `alpha`, `ColorFilter.tint`, and an `Icon` playground.
+- **Button Gallery** — explore all 8 Material 3 buttons (`Button`, `FilledTonalButton`, `ElevatedButton`, `OutlinedButton`, `TextButton`, `IconButton`, `FAB`, `ExtendedFAB`) with custom shapes, accents, padding, and M3 usage tips.
+
+---
+
+## Project Structure
+
+```text
+app/src/main/java/com/artspb/composescope/
+├── ComposeScopeApp.kt          # Application + AppContainer (manual DI)
+├── MainActivity.kt             # Edge-to-edge host, theme & LocalStrings provider
+├── domain/model/               # AppLanguage, ThemeMode, LabModule, LabTopic
+├── data/                       # PreferencesRepository (DataStore), CatalogRepository
+├── core/
+│   ├── i18n/                   # AppStrings, StringsRu, StringsEn
+│   ├── code/                   # KotlinSyntaxHighlighter (zero-dependency lexer)
+│   └── ui/
+│       ├── theme/              # Custom M3 Light/Dark palette, typography, shapes
+│       └── components/         # LabScaffold, PreviewStageBox, LiveCodeCard, controls
+├── navigation/                 # Type-safe @Serializable routes & NavHost
+└── feature/
+    ├── home/                   # AppViewModel & HomeScreen catalog
+    └── module1/                # 5 interactive Basics & Layout labs
+```
+
+---
+
+## Getting Started
+
+### Requirements
+- Android Studio (latest stable / Narwhal+ with JDK 17+ / JBR)
+- Android SDK 37 (`minSdk = 24`)
+
+### Build & Run
+
+```bash
+git clone https://github.com/Artem-SPb/ComposeScope.git
+cd ComposeScope
+```
+
+Open the project in Android Studio and click **Run**, or build via Gradle CLI:
+
+```bash
+# Run unit tests
+./gradlew testDebugUnitTest
+
+# Assemble debug APK
+./gradlew assembleDebug
+```
+
+On Windows PowerShell:
+
+```powershell
+.\gradlew.bat testDebugUnitTest assembleDebug
+```
+
+---
+
+## Documentation
+
+- 📘 [User Guide (English)](docs/USER_GUIDE.md)
+- 📕 [Руководство пользователя (Русский)](docs/USER_GUIDE.ru.md)
