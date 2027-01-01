@@ -6,11 +6,26 @@ import androidx.compose.ui.graphics.vector.ImageVector
  * Идентификаторы доступных лабораторий (использую их и как ключи прогресса в DataStore).
  */
 object LabIds {
+    // Модуль 1: Основы и вёрстка
     const val MODIFIER_ORDER = "m1_modifier_order"
     const val LAYOUT_PLAYGROUND = "m1_layout_playground"
     const val TEXT_LAB = "m1_text_lab"
     const val IMAGE_ICON_LAB = "m1_image_icon_lab"
     const val BUTTON_GALLERY = "m1_button_gallery"
+
+    // Модуль 2: Списки и Material 3
+    const val LAZY_LISTS = "m2_lazy_lists"
+    const val INPUT_CONTROLS = "m2_inputs"
+    const val OVERLAYS = "m2_overlays"
+    const val THEME_LAB = "m2_theme"
+
+    // Модуль 3: State и рекомпозиция
+    const val REMEMBER_LAB = "m3_remember"
+    const val RECOMPOSITION_LAB = "m3_recomposition"
+    const val PHASES_LAB = "m3_phases"
+
+    // Модуль 4: Side-эффекты
+    const val SIDE_EFFECTS = "m4_timeline"
 }
 
 /**

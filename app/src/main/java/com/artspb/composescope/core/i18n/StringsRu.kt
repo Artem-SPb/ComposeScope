@@ -170,5 +170,9 @@ val StringsRu = AppStrings(
     btnHintText = "Text Button: низкоприоритетные действия (Отмена, Подробнее, диалоги).",
     btnHintIcon = "IconButton: компактное действие в тулбаре или карточке без текста.",
     btnHintFab = "FAB: ключевое действие экрана, парящее поверх контента.",
-    btnHintExtendedFab = "Extended FAB: ключевое действие с поясняющей подписью."
+    btnHintExtendedFab = "Extended FAB: ключевое действие с поясняющей подписью.",
+
+    m2 = Module2StringsRu,
+    m3 = Module3StringsRu,
+    m4 = Module4StringsRu
 )

@@ -96,51 +96,46 @@ object CatalogRepository {
             titleEn = "Lists & Material 3",
             descriptionRu = "Lazy-списки, контролы ввода, Scaffold/BottomSheet/Dialog и Theme Lab.",
             descriptionEn = "Lazy lists, input controls, Scaffold/BottomSheet/Dialog, and Theme Lab.",
-            targetVersion = "v0.2",
             topics = listOf(
                 LabTopic(
-                    id = "m2_lazy_lists",
+                    id = LabIds.LAZY_LISTS,
                     titleRu = "LazyColumn / Row / Grid",
                     titleEn = "LazyColumn / Row / Grid",
-                    subtitleRu = "contentPadding vs padding, раскладка сеткой",
-                    subtitleEn = "contentPadding vs padding, grid layouts",
-                    keywords = listOf("lazy", "list", "grid", "contentPadding"),
+                    subtitleRu = "contentPadding vs padding, раскладка сеткой и скролл",
+                    subtitleEn = "contentPadding vs padding, grid layouts & scroll",
+                    keywords = listOf("lazy", "lazyColumn", "lazyRow", "grid", "contentPadding", "padding", "список", "сетка"),
                     icon = Icons.AutoMirrored.Rounded.ViewList,
-                    isAvailable = false,
-                    targetVersion = "v0.2"
+                    isAvailable = true
                 ),
                 LabTopic(
-                    id = "m2_inputs",
+                    id = LabIds.INPUT_CONTROLS,
                     titleRu = "Контролы ввода",
                     titleEn = "Input Controls",
-                    subtitleRu = "TextField, Switch, Slider, FilterChip",
-                    subtitleEn = "TextField, Switch, Slider, FilterChip",
-                    keywords = listOf("textField", "switch", "slider", "chip"),
+                    subtitleRu = "TextField, Switch, Checkbox, Slider и FilterChip",
+                    subtitleEn = "TextField, Switch, Checkbox, Slider & FilterChip",
+                    keywords = listOf("textField", "outlinedTextField", "switch", "checkbox", "slider", "chip", "input", "ввод", "форма"),
                     icon = Icons.AutoMirrored.Rounded.Input,
-                    isAvailable = false,
-                    targetVersion = "v0.2"
+                    isAvailable = true
                 ),
                 LabTopic(
-                    id = "m2_overlays",
+                    id = LabIds.OVERLAYS,
                     titleRu = "Scaffold, Sheet, Dialog",
                     titleEn = "Scaffold, Sheet, Dialog",
-                    subtitleRu = "ModalBottomSheet, AlertDialog и Snackbar",
-                    subtitleEn = "ModalBottomSheet, AlertDialog & Snackbar",
-                    keywords = listOf("scaffold", "bottomSheet", "dialog", "snackbar"),
+                    subtitleRu = "Слоты Scaffold, ModalBottomSheet, AlertDialog и Snackbar",
+                    subtitleEn = "Scaffold slots, ModalBottomSheet, AlertDialog & Snackbar",
+                    keywords = listOf("scaffold", "bottomSheet", "dialog", "snackbar", "topAppBar", "fab", "диалог", "шторка"),
                     icon = Icons.Rounded.Widgets,
-                    isAvailable = false,
-                    targetVersion = "v0.2"
+                    isAvailable = true
                 ),
                 LabTopic(
-                    id = "m2_theme",
+                    id = LabIds.THEME_LAB,
                     titleRu = "Material 3 Theme Lab",
                     titleEn = "Material 3 Theme Lab",
                     subtitleRu = "ColorScheme, Shapes и fontScale вживую",
                     subtitleEn = "Live ColorScheme, Shapes & fontScale",
-                    keywords = listOf("theme", "colorScheme", "shapes", "fontScale"),
+                    keywords = listOf("theme", "colorScheme", "shapes", "fontScale", "material3", "тема", "шрифт"),
                     icon = Icons.Rounded.Palette,
-                    isAvailable = false,
-                    targetVersion = "v0.2"
+                    isAvailable = true
                 )
             )
         ),
@@ -150,40 +145,36 @@ object CatalogRepository {
             titleEn = "State & Recomposition",
             descriptionRu = "remember vs rememberSaveable, визуализатор рекомпозиций и 3 фазы Compose.",
             descriptionEn = "remember vs rememberSaveable, recomposition visualizer, and the 3 phases of Compose.",
-            targetVersion = "v0.2",
             topics = listOf(
                 LabTopic(
-                    id = "m3_remember",
+                    id = LabIds.REMEMBER_LAB,
                     titleRu = "remember vs rememberSaveable",
                     titleEn = "remember vs rememberSaveable",
                     subtitleRu = "Симулятор поворота экрана и сохранение состояния",
                     subtitleEn = "Screen rotation simulator & state preservation",
-                    keywords = listOf("state", "remember", "rememberSaveable", "rotation"),
+                    keywords = listOf("state", "remember", "rememberSaveable", "rotation", "поворот", "состояние"),
                     icon = Icons.Rounded.Save,
-                    isAvailable = false,
-                    targetVersion = "v0.2"
+                    isAvailable = true
                 ),
                 LabTopic(
-                    id = "m3_recomposition",
+                    id = LabIds.RECOMPOSITION_LAB,
                     titleRu = "Recomposition Visualizer",
                     titleEn = "Recomposition Visualizer",
                     subtitleRu = "Мигающие рамки, счётчики, key в LazyColumn и derivedStateOf",
                     subtitleEn = "Flashing bounds, counters, LazyColumn keys & derivedStateOf",
-                    keywords = listOf("recomposition", "derivedStateOf", "key", "performance"),
+                    keywords = listOf("recomposition", "derivedStateOf", "key", "performance", "рекомпозиция", "производительность"),
                     icon = Icons.Rounded.Refresh,
-                    isAvailable = false,
-                    targetVersion = "v0.2"
+                    isAvailable = true
                 ),
                 LabTopic(
-                    id = "m3_phases",
+                    id = LabIds.PHASES_LAB,
                     titleRu = "3 фазы Compose",
                     titleEn = "3 Phases of Compose",
                     subtitleRu = "offset(dp) vs offset { } и graphicsLayer { }",
                     subtitleEn = "offset(dp) vs offset { } & graphicsLayer { }",
-                    keywords = listOf("phases", "offset", "graphicsLayer", "layout", "draw"),
+                    keywords = listOf("phases", "offset", "graphicsLayer", "layout", "draw", "composition", "фазы"),
                     icon = Icons.Rounded.Speed,
-                    isAvailable = false,
-                    targetVersion = "v0.2"
+                    isAvailable = true
                 )
             )
         ),
@@ -193,18 +184,16 @@ object CatalogRepository {
             titleEn = "Side-Effects",
             descriptionRu = "Живая лента событий для LaunchedEffect, DisposableEffect, SideEffect и корутин.",
             descriptionEn = "Live event timeline for LaunchedEffect, DisposableEffect, SideEffect, and coroutines.",
-            targetVersion = "v0.2",
             topics = listOf(
                 LabTopic(
-                    id = "m4_timeline",
+                    id = LabIds.SIDE_EFFECTS,
                     titleRu = "Side-Effects Live Timeline",
                     titleEn = "Side-Effects Live Timeline",
                     subtitleRu = "Жизненный цикл эффектов и onDispose в реальном времени",
                     subtitleEn = "Real-time effect lifecycle & onDispose events",
-                    keywords = listOf("launchedEffect", "disposableEffect", "sideEffect", "coroutine"),
+                    keywords = listOf("launchedEffect", "disposableEffect", "onDispose", "sideEffect", "coroutine", "эффекты"),
                     icon = Icons.Rounded.Timeline,
-                    isAvailable = false,
-                    targetVersion = "v0.2"
+                    isAvailable = true
                 )
             )
         ),
