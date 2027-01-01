@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 108 108">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0B1120"/>
+      <stop offset="55%" stop-color="#172554"/>
+      <stop offset="100%" stop-color="#1E3A8A"/>
+    </linearGradient>
+    <linearGradient id="card" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#38BDF8"/>
+      <stop offset="52%" stop-color="#1D4ED8"/>
+      <stop offset="100%" stop-color="#0D9488"/>
+    </linearGradient>
+  </defs>
+  <rect width="108" height="108" rx="24" fill="url(#bg)"/>
+  <g stroke="#38BDF8" stroke-opacity="0.16" stroke-width="0.9">
+    <path d="M27 0V108 M54 0V108 M81 0V108 M0 27H108 M0 54H108 M0 81H108"/>
+  </g>
+  <g fill="none" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M22 36 V26 Q22 22 26 22 H36" stroke="#38BDF8"/>
+    <path d="M72 22 H82 Q86 22 86 26 V36" stroke="#38BDF8"/>
+    <path d="M22 72 V82 Q22 86 26 86 H36" stroke="#2DD4BF"/>
+    <path d="M72 86 H82 Q86 86 86 82 V72" stroke="#2DD4BF"/>
+  </g>
+  <rect x="38" y="40" width="38" height="38" rx="9" fill="#2DD4BF" fill-opacity="0.3"/>
+  <rect x="32" y="32" width="38" height="38" rx="9" fill="url(#card)" stroke="#FFFFFF" stroke-opacity="0.8" stroke-width="1.8"/>
+  <path d="M41 51 H61 M51 41 V61" stroke="#FFFFFF" stroke-opacity="0.55" stroke-width="2" stroke-linecap="round"/>
+  <circle cx="51" cy="51" r="4.5" fill="#FBBF24"/>
+</svg>

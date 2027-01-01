@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- Монохромная версия для Android 13+ Themed Icons -->
+    <path
+        android:pathData="M30,42 V34 Q30,30 34,30 H42 M66,30 H74 Q78,30 78,34 V42 M30,66 V74 Q30,78 34,78 H42 M66,78 H74 Q78,78 78,74 V66"
+        android:strokeWidth="3.8"
+        android:strokeColor="#FFFFFF"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+
+    <path
+        android:pathData="M43,39 H65 Q69,39 69,43 V65 Q69,69 65,69 H43 Q39,69 39,65 V43 Q39,39 43,39 Z"
+        android:strokeWidth="3.2"
+        android:strokeColor="#FFFFFF" />
+
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M54,49 A5,5 0 1,1 53.99,49 Z" />
+</vector>
