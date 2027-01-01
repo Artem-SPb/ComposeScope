@@ -39,7 +39,9 @@ jobs:
         uses: gradle/actions/setup-gradle@v4
 
       - name: Build WasmJs browser distribution
-        run: ./gradlew :shared:wasmJsBrowserDistribution --no-daemon
+        run: |
+          chmod +x gradlew
+          ./gradlew :shared:wasmJsBrowserDistribution --no-daemon
 
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
