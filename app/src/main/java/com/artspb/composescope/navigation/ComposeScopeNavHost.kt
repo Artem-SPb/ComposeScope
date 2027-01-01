@@ -25,6 +25,12 @@ import com.artspb.composescope.feature.module3.phases.PhasesLabScreen
 import com.artspb.composescope.feature.module3.recomposition.RecompositionLabScreen
 import com.artspb.composescope.feature.module3.state.RememberLabScreen
 import com.artspb.composescope.feature.module4.sideeffects.SideEffectsScreen
+import com.artspb.composescope.feature.module5.animations.AnimationsScreen
+import com.artspb.composescope.feature.module5.canvas.CanvasLabScreen
+import com.artspb.composescope.feature.module5.gestures.GesturesScreen
+import com.artspb.composescope.feature.module6.challenges.FixComposeScreen
+import com.artspb.composescope.feature.module6.cheatsheet.XmlCheatsheetScreen
+import com.artspb.composescope.feature.module6.interop.AndroidViewScreen
 
 @Composable
 fun ComposeScopeNavHost(
@@ -78,6 +84,12 @@ fun ComposeScopeNavHost(
                         LabIds.RECOMPOSITION_LAB -> RecompositionLabRoute
                         LabIds.PHASES_LAB -> PhasesLabRoute
                         LabIds.SIDE_EFFECTS -> SideEffectsRoute
+                        LabIds.ANIMATIONS_LAB -> AnimationsLabRoute
+                        LabIds.GESTURES_LAB -> GesturesLabRoute
+                        LabIds.CANVAS_LAB -> CanvasLabRoute
+                        LabIds.XML_CHEATSHEET -> XmlCheatsheetRoute
+                        LabIds.ANDROID_VIEW_INTEROP -> AndroidViewInteropRoute
+                        LabIds.FIX_CHALLENGES -> FixChallengesRoute
                         else -> null
                     }
                     if (destination != null) {
@@ -185,6 +197,52 @@ fun ComposeScopeNavHost(
                 isCompleted = LabIds.SIDE_EFFECTS in uiState.completedLabIds,
                 onBack = { navController.popBackStack() },
                 onToggleCompleted = { onToggleLabCompleted(LabIds.SIDE_EFFECTS) }
+            )
+        }
+
+        // Модуль 5
+        composable<AnimationsLabRoute> {
+            AnimationsScreen(
+                isCompleted = LabIds.ANIMATIONS_LAB in uiState.completedLabIds,
+                onBack = { navController.popBackStack() },
+                onToggleCompleted = { onToggleLabCompleted(LabIds.ANIMATIONS_LAB) }
+            )
+        }
+        composable<GesturesLabRoute> {
+            GesturesScreen(
+                isCompleted = LabIds.GESTURES_LAB in uiState.completedLabIds,
+                onBack = { navController.popBackStack() },
+                onToggleCompleted = { onToggleLabCompleted(LabIds.GESTURES_LAB) }
+            )
+        }
+        composable<CanvasLabRoute> {
+            CanvasLabScreen(
+                isCompleted = LabIds.CANVAS_LAB in uiState.completedLabIds,
+                onBack = { navController.popBackStack() },
+                onToggleCompleted = { onToggleLabCompleted(LabIds.CANVAS_LAB) }
+            )
+        }
+
+        // Модуль 6
+        composable<XmlCheatsheetRoute> {
+            XmlCheatsheetScreen(
+                isCompleted = LabIds.XML_CHEATSHEET in uiState.completedLabIds,
+                onBack = { navController.popBackStack() },
+                onToggleCompleted = { onToggleLabCompleted(LabIds.XML_CHEATSHEET) }
+            )
+        }
+        composable<AndroidViewInteropRoute> {
+            AndroidViewScreen(
+                isCompleted = LabIds.ANDROID_VIEW_INTEROP in uiState.completedLabIds,
+                onBack = { navController.popBackStack() },
+                onToggleCompleted = { onToggleLabCompleted(LabIds.ANDROID_VIEW_INTEROP) }
+            )
+        }
+        composable<FixChallengesRoute> {
+            FixComposeScreen(
+                isCompleted = LabIds.FIX_CHALLENGES in uiState.completedLabIds,
+                onBack = { navController.popBackStack() },
+                onToggleCompleted = { onToggleLabCompleted(LabIds.FIX_CHALLENGES) }
             )
         }
     }
