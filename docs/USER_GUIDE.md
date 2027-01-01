@@ -6,7 +6,15 @@
 
 # ComposeScope — User Guide
 
-Welcome to **ComposeScope**! This guide explains how to navigate the app, get the most out of every lab screen, and run hands-on visual experiments to build strong Jetpack Compose intuition.
+Welcome to **ComposeScope**! This guide explains how to install and navigate the app, get the most out of every lab screen, and run hands-on visual experiments to build strong Jetpack Compose intuition.
+
+---
+
+## 0. Installing & Running
+
+- **Android Phone (no Android Studio needed):** Open **[GitHub Releases](https://github.com/Artem-SPb/ComposeScope/releases/latest)** on your Android device (Android 7.0+), download the latest `ComposeScope-*.apk`, and install it.
+- **Browser Version *(Planned)*:** A zero-install web demo built with **Compose Multiplatform (Web / Wasm)** is planned after `v1.0`.
+- **Developers:** Clone the repository and press **Run** in Android Studio, or run `./gradlew assembleDebug`.
 
 ---
 

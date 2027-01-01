@@ -14,6 +14,19 @@
   <img src="https://img.shields.io/badge/Jetpack%20Compose-Material%203-4285F4?logo=jetpackcompose&logoColor=white" alt="Jetpack Compose" />
   <img src="https://img.shields.io/badge/Min%20SDK-24-3DDC84?logo=android&logoColor=white" alt="Min SDK 24" />
   <img src="https://img.shields.io/badge/Статус-v0.1%20MVP-0D9488" alt="v0.1 MVP" />
+  <a href="https://github.com/Artem-SPb/ComposeScope/actions/workflows/ci-release.yml">
+    <img src="https://github.com/Artem-SPb/ComposeScope/actions/workflows/ci-release.yml/badge.svg" alt="CI" />
+  </a>
+</p>
+
+<p align="center">
+  <a href="https://github.com/Artem-SPb/ComposeScope/releases/latest">
+    <img src="https://img.shields.io/badge/Скачать%20APK-GitHub%20Releases-1D4ED8?style=for-the-badge&logo=android&logoColor=white" alt="Скачать APK" />
+  </a>
+  &nbsp;
+  <a href="docs/USER_GUIDE.ru.md">
+    <img src="https://img.shields.io/badge/Открыть-Руководство-0D9488?style=for-the-badge" alt="Руководство пользователя" />
+  </a>
 </p>
 
 ---
@@ -30,6 +43,18 @@
 3. **Живой Kotlin-код (`LiveCodeCard`)** — сниппет с подсветкой синтаксиса, мгновенно меняющийся от любого контрола, + кнопка **Копировать** в один тап.
 
 📖 **Как пользоваться приложением?** Подробная инструкция: **[Руководство пользователя (RU)](docs/USER_GUIDE.ru.md)** | **[User Guide (EN)](docs/USER_GUIDE.md)**.
+
+---
+
+## Как попробовать ComposeScope
+
+Чтобы пользоваться тренажёром, **Android Studio не обязательна**:
+
+| Способ | Для кого | Статус |
+|---|---|---|
+| 📱 **Готовый APK ([GitHub Releases](https://github.com/Artem-SPb/ComposeScope/releases/latest))** | Для любого Android-смартфона (Android 7.0+) — скачай и установи за 10 секунд | ✅ Доступно в релизах |
+| 🌐 **Web-версия в браузере (Compose Multiplatform / Wasm)** | Запуск песочницы прямо по ссылке в браузере без установки на телефон | 🧭 В планах (после v1.0) |
+| 💻 **Сборка из исходников (Android Studio / Gradle)** | Для разработчиков, которые хотят изучить код, превью или внести PR | ✅ Доступно сейчас |
 
 ---
 
@@ -53,6 +78,7 @@
 | **4. Side-эффекты** | `Side-Effects Live Timeline` (`LaunchedEffect`, `DisposableEffect`, `SideEffect`, `rememberCoroutineScope`) | `v0.2` | 🚧 В плане |
 | **5. Анимации, жесты и Canvas** | `animate*AsState` (Spring vs Tween), `AnimatedVisibility/Content`, жесты (`pointerInput`), `Canvas Lab` | `v1.0` | 🧭 В плане |
 | **6. Миграция и практика** | Интерактивная шпаргалка `XML → Compose`, `AndroidView` interop, мини-челленджи «Почини Compose» | `v1.0` | 🧭 В плане |
+| **Web-версия (опционально)** | Интерактивная песочница прямо в браузере на **Compose Multiplatform (Web / Wasm)** через GitHub Pages | `после v1.0` | 🌐 В планах |
 
 ---
 

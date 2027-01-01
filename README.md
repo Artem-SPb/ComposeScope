@@ -14,6 +14,19 @@
   <img src="https://img.shields.io/badge/Jetpack%20Compose-Material%203-4285F4?logo=jetpackcompose&logoColor=white" alt="Jetpack Compose" />
   <img src="https://img.shields.io/badge/Min%20SDK-24-3DDC84?logo=android&logoColor=white" alt="Min SDK 24" />
   <img src="https://img.shields.io/badge/Status-v0.1%20MVP-0D9488" alt="v0.1 MVP" />
+  <a href="https://github.com/Artem-SPb/ComposeScope/actions/workflows/ci-release.yml">
+    <img src="https://github.com/Artem-SPb/ComposeScope/actions/workflows/ci-release.yml/badge.svg" alt="CI" />
+  </a>
+</p>
+
+<p align="center">
+  <a href="https://github.com/Artem-SPb/ComposeScope/releases/latest">
+    <img src="https://img.shields.io/badge/Download%20APK-GitHub%20Releases-1D4ED8?style=for-the-badge&logo=android&logoColor=white" alt="Download APK" />
+  </a>
+  &nbsp;
+  <a href="docs/USER_GUIDE.md">
+    <img src="https://img.shields.io/badge/Read-User%20Guide-0D9488?style=for-the-badge" alt="User Guide" />
+  </a>
 </p>
 
 ---
@@ -30,6 +43,18 @@ Every interactive lab screen combines three synchronized parts:
 3. **Live Kotlin Code (`LiveCodeCard`)** — syntax-highlighted Jetpack Compose snippet that updates on every tweak, with one-tap **Copy**.
 
 📖 **New here?** Read the step-by-step **[User Guide (EN)](docs/USER_GUIDE.md)** | **[Руководство пользователя (RU)](docs/USER_GUIDE.ru.md)**.
+
+---
+
+## How to Try ComposeScope
+
+You do **not** need Android Studio just to use the sandbox:
+
+| Way to Try | Who It's For | Status |
+|---|---|---|
+| 📱 **Android APK ([GitHub Releases](https://github.com/Artem-SPb/ComposeScope/releases/latest))** | Anyone with an Android phone (Android 7.0+) — download & install in seconds | ✅ Available with releases |
+| 🌐 **Web Version in Browser (Compose Multiplatform / Wasm)** | Try interactive labs straight from a browser link with zero installation | 🧭 Planned (post-v1.0) |
+| 💻 **Build from Source (Android Studio / Gradle)** | Developers exploring the codebase, previews, or contributing | ✅ Available now |
 
 ---
 
@@ -53,6 +78,7 @@ Every interactive lab screen combines three synchronized parts:
 | **4. Side-Effects** | `Side-Effects Live Timeline` (`LaunchedEffect`, `DisposableEffect`, `SideEffect`, `rememberCoroutineScope`) | `v0.2` | 🚧 Planned |
 | **5. Animations, Gestures & Canvas** | `animate*AsState` (Spring vs Tween), `AnimatedVisibility/Content`, Gestures (`pointerInput`), `Canvas Lab` | `v1.0` | 🧭 Planned |
 | **6. Migration & Practice** | Interactive `XML → Compose` cheatsheet, `AndroidView` interop, *"Fix Compose"* mini-challenges | `v1.0` | 🧭 Planned |
+| **Web Demo (Optional)** | Browser sandbox powered by **Compose Multiplatform (Web / Wasm)** on GitHub Pages — zero installation | `post-v1.0` | 🌐 Exploring |
 
 ---
 
