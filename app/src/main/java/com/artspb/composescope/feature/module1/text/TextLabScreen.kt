@@ -51,6 +51,8 @@ fun TextLabScreen(
         onReset = { state = TextLabState() },
         onToggleCompleted = onToggleCompleted,
         liveCode = liveCode,
+        theory = strings.textTheory,
+        trySteps = strings.textTrySteps,
         previewContent = {
             val borderColor = MaterialTheme.colorScheme.primary
             val highlightColor = MaterialTheme.colorScheme.primary

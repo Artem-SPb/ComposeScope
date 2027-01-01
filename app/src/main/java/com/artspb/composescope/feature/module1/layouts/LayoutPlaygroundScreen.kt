@@ -59,6 +59,8 @@ fun LayoutPlaygroundScreen(
         onReset = { state = LayoutPlaygroundState() },
         onToggleCompleted = onToggleCompleted,
         liveCode = liveCode,
+        theory = strings.layoutTheory,
+        trySteps = strings.layoutTrySteps,
         previewContent = {
             PreviewStageBox(
                 height = 235.dp,

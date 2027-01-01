@@ -20,8 +20,8 @@ data class ModifierStep(
 enum class ModifierPreset {
     OUTER_PADDING,
     INNER_PADDING,
-    CLIP_BEFORE_BORDER,
-    BORDER_BEFORE_CLIP,
+    CLIP_BEFORE_BG,
+    BG_BEFORE_CLIP,
     CLICK_BEFORE_PADDING,
     PADDING_BEFORE_CLICK
 }
@@ -29,9 +29,10 @@ enum class ModifierPreset {
 @Immutable
 data class ModifierOrderState(
     val steps: List<ModifierStep> = defaultSteps(),
+    val activePreset: ModifierPreset? = ModifierPreset.OUTER_PADDING,
     val sizeDp: Int = 156,
     val paddingDp: Int = 18,
-    val cornerRadiusDp: Int = 20,
+    val cornerRadiusDp: Int = 22,
     val borderWidthDp: Int = 3,
     val showOuterBounds: Boolean = true,
     val clickCount: Int = 0
@@ -42,11 +43,12 @@ data class ModifierOrderState(
         val mutable = steps.toMutableList()
         val item = mutable.removeAt(index)
         mutable.add(target, item)
-        return copy(steps = mutable)
+        return copy(steps = mutable, activePreset = null)
     }
 
     fun toggleStep(type: ModifierStepType): ModifierOrderState = copy(
-        steps = steps.map { if (it.type == type) it.copy(enabled = !it.enabled) else it }
+        steps = steps.map { if (it.type == type) it.copy(enabled = !it.enabled) else it },
+        activePreset = null
     )
 
     fun applyPreset(preset: ModifierPreset): ModifierOrderState {
@@ -67,21 +69,21 @@ data class ModifierOrderState(
                 ModifierStepType.CLICKABLE,
                 ModifierStepType.PADDING
             )
-            ModifierPreset.CLIP_BEFORE_BORDER -> listOf(
+            ModifierPreset.CLIP_BEFORE_BG -> listOf(
                 ModifierStepType.SIZE,
+                ModifierStepType.PADDING,
                 ModifierStepType.CLIP,
                 ModifierStepType.BACKGROUND,
                 ModifierStepType.BORDER,
-                ModifierStepType.CLICKABLE,
-                ModifierStepType.PADDING
+                ModifierStepType.CLICKABLE
             )
-            ModifierPreset.BORDER_BEFORE_CLIP -> listOf(
+            ModifierPreset.BG_BEFORE_CLIP -> listOf(
                 ModifierStepType.SIZE,
-                ModifierStepType.BORDER,
-                ModifierStepType.CLIP,
+                ModifierStepType.PADDING,
                 ModifierStepType.BACKGROUND,
-                ModifierStepType.CLICKABLE,
-                ModifierStepType.PADDING
+                ModifierStepType.CLIP,
+                ModifierStepType.BORDER,
+                ModifierStepType.CLICKABLE
             )
             ModifierPreset.CLICK_BEFORE_PADDING -> listOf(
                 ModifierStepType.SIZE,
@@ -102,8 +104,9 @@ data class ModifierOrderState(
         }
         return copy(
             steps = orderedTypes.map { ModifierStep(it, enabled = true) },
+            activePreset = preset,
             paddingDp = 20,
-            cornerRadiusDp = 22,
+            cornerRadiusDp = 24,
             borderWidthDp = 3
         )
     }

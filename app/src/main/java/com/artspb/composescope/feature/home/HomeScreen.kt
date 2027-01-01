@@ -27,6 +27,7 @@ import androidx.compose.material.icons.rounded.BrightnessAuto
 import androidx.compose.material.icons.rounded.CheckCircle
 import androidx.compose.material.icons.rounded.Close
 import androidx.compose.material.icons.rounded.DarkMode
+import androidx.compose.material.icons.rounded.Language
 import androidx.compose.material.icons.rounded.LightMode
 import androidx.compose.material.icons.rounded.LockClock
 import androidx.compose.material.icons.rounded.Search
@@ -107,14 +108,22 @@ fun HomeScreen(
                     }
                 },
                 actions = {
+                    // Показываю целевой язык (на какой переключимся при нажатии)
+                    val targetLang = uiState.language.toggle()
                     FilledTonalButton(
                         onClick = onToggleLanguage,
                         shape = RoundedCornerShape(10.dp),
-                        contentPadding = PaddingValues(horizontal = 12.dp, vertical = 4.dp),
+                        contentPadding = PaddingValues(horizontal = 10.dp, vertical = 4.dp),
                         modifier = Modifier.height(34.dp)
                     ) {
+                        Icon(
+                            imageVector = Icons.Rounded.Language,
+                            contentDescription = null,
+                            modifier = Modifier.size(16.dp)
+                        )
+                        Spacer(Modifier.width(5.dp))
                         Text(
-                            text = uiState.language.badge,
+                            text = targetLang.badge,
                             style = MaterialTheme.typography.labelLarge,
                             fontWeight = FontWeight.Bold
                         )

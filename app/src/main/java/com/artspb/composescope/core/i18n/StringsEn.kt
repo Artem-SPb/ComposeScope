@@ -15,6 +15,10 @@ val StringsEn = AppStrings(
     tabBoth = "All",
     tabControls = "Controls",
     tabCode = "Code",
+    theoryCardTitle = "Quick Theory & Where to Start",
+    tryItTitle = "Try this right now:",
+    expandHint = "Expand",
+    collapseHint = "Collapse",
     themeSystem = "System theme",
     themeLight = "Light theme",
     themeDark = "Dark theme",
@@ -33,15 +37,22 @@ val StringsEn = AppStrings(
 
     // Lab 1.1: Modifier Order Lab
     modTitle = "Modifier Order Lab",
+    modTheory = "Jetpack Compose has no separate margin — everything depends on the order of calls in a Modifier chain. Each modifier wraps every modifier below it. The dashed orange frame on stage shows the outer container size.",
+    modTrySteps = listOf(
+        "Toggle between 'padding → bg' and 'bg → padding' to see how padding switches from outer margin to inner padding.",
+        "Compare 'clip → bg' vs 'bg → clip' — if background comes before clip, its corners stay sharp!",
+        "Pick 'clickable → padding' and tap near the dashed border: the tap target & ripple include the padding."
+    ),
+    modBoundsLegend = "Outer bounds (size)",
     modPresetsTitle = "Classic Order Traps",
     modPresetOuterPadding = "padding → bg (margin)",
     modPresetInnerPadding = "bg → padding (inner)",
-    modPresetClipBeforeBorder = "clip → border",
-    modPresetBorderBeforeClip = "border → clip",
+    modPresetClipBeforeBg = "clip → bg (rounded)",
+    modPresetBgBeforeClip = "bg → clip (square!)",
     modPresetClickBeforePad = "clickable → padding",
     modPresetPadBeforeClick = "padding → clickable",
     modChainTitle = "Modifier Chain Order (top to bottom)",
-    modChainHint = "Move items with ↑ ↓ and watch both layout & ripple area change!",
+    modChainHint = "Move items with ↑ ↓ or toggle checkboxes — stage and code update live.",
     modParamsTitle = "Modifier Parameters",
     modClicksLabel = { count -> "Clicks: $count" },
     modTapHint = "Tap the box",
@@ -50,14 +61,22 @@ val StringsEn = AppStrings(
     modPadding = "padding",
     modCornerRadius = "clip radius",
     modBorderWidth = "border width",
-    modInsightPaddingBeforeBg = "padding BEFORE background → acts like an outer margin.",
-    modInsightPaddingAfterBg = "padding AFTER background → acts like inner content padding.",
-    modInsightClickBeforePad = "clickable BEFORE padding → tap target & ripple include the padding!",
-    modInsightClickAfterPad = "clickable AFTER padding → only the inner area is clickable.",
-    modInsightDefault = "Reorder modifiers to see how Compose applies them sequentially.",
+    modInsightPaddingBeforeBg = "padding BEFORE background → creates outer space inside the dashed box (acts like margin).",
+    modInsightPaddingAfterBg = "padding AFTER background → fill reaches the dashed border, padding pushes inner content.",
+    modInsightClipBeforeBg = "clip BEFORE background → background and ripple are cleanly rounded.",
+    modInsightBgBeforeClip = "background BEFORE clip → fill was drawn square before clipping! Move clip above background.",
+    modInsightClickBeforePad = "clickable BEFORE padding → tap target & ripple include the padding (try tapping near the edge!).",
+    modInsightClickAfterPad = "clickable AFTER padding → only the inner card responds to taps.",
+    modInsightDefault = "Reorder modifiers with ↑ ↓ to see how Compose applies them sequentially.",
 
     // Lab 1.2: Column / Row / Box Playground
     layoutTitle = "Column / Row / Box",
+    layoutTheory = "Column stacks items vertically, Row horizontally, and Box layers them on top of each other. Arrangement controls spacing along the Main Axis (blue arrow), while Alignment positions items along the Cross Axis (teal arrow).",
+    layoutTrySteps = listOf(
+        "Switch between Column and Row and watch the blue (Main) and teal (Cross) arrows swap.",
+        "Compare SpaceBetween, SpaceAround, and SpaceEvenly, then enable Modifier.weight().",
+        "Switch to Box and experiment with contentAlignment, badge Modifier.align(), and matchParentSize()."
+    ),
     layoutContainerType = "Container",
     layoutShowAxes = "Show axes (Main / Cross)",
     layoutMainAxis = "Main Axis (Arrangement)",
@@ -76,6 +95,12 @@ val StringsEn = AppStrings(
 
     // Lab 1.3: Text Lab
     textTitle = "Text Lab",
+    textTheory = "Text wraps automatically within its parent's width constraints (shown by the dashed frame). Combine maxLines with TextOverflow to control truncation, or use buildAnnotatedString to style parts of a sentence differently.",
+    textTrySteps = listOf(
+        "Narrow the container width to ~140.dp and set maxLines = 2.",
+        "Switch between Clip, Ellipsis, and Visible to watch how overflow behaves at the frame edge.",
+        "Enable AnnotatedString mode to inspect SpanStyle rich-text highlighting."
+    ),
     textSampleContent = "Jetpack Compose makes Android UI declarative, predictable, and genuinely fun to explore visually!",
     textAnnotatedPrefix = "Compose makes it easy to style ",
     textAnnotatedHighlight = "highlighted spans",
@@ -94,8 +119,14 @@ val StringsEn = AppStrings(
     textSoftWrap = "softWrap",
     textAnnotatedMode = "AnnotatedString (SpanStyle) mode",
 
-    // Лаборатория 1.4: Image & Icon Lab
+    // Lab 1.4: Image & Icon Lab
     imgTitle = "Image & Icon Lab",
+    imgTheory = "ContentScale defines how an image (16:9 here) fits into a box with a different aspect ratio. The white corner brackets reveal cropping, while the center circle immediately exposes aspect-ratio distortion (stretching into an oval).",
+    imgTrySteps = listOf(
+        "Make the box tall or wide, then compare Fit, Crop, and FillBounds.",
+        "Watch the center circle turn into an oval in FillBounds and the corners vanish in Crop.",
+        "Switch to the Icon tab to tweak vector icon size, tint, and badge container."
+    ),
     imgTabImage = "Image (ContentScale)",
     imgTabIcon = "Icon",
     imgContentScale = "ContentScale",
@@ -119,6 +150,12 @@ val StringsEn = AppStrings(
 
     // Lab 1.5: Button Gallery
     btnTitle = "Button Gallery",
+    btnTheory = "Material 3 organizes buttons by visual emphasis: high emphasis (Filled / FAB), medium emphasis (Tonal / Elevated / Outlined), and low emphasis (TextButton). This hierarchy guides users to the primary screen action.",
+    btnTrySteps = listOf(
+        "Tap through all 8 button variants and read the M3 guidance banner under the stage.",
+        "Toggle Enabled off to inspect default Material 3 disabled states.",
+        "Customize Shape and Color Accent, then copy the generated snippet from the Code tab."
+    ),
     btnTypeSection = "Material 3 Button Type",
     btnEnabled = "Enabled",
     btnShowIcon = "Show leading icon",

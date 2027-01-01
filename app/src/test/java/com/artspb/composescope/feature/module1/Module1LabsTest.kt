@@ -34,9 +34,15 @@ class Module1LabsTest {
 
         assertTrue(outerCode.indexOf(".padding(") < outerCode.indexOf(".background("))
         assertTrue(innerCode.indexOf(".background(") < innerCode.indexOf(".padding("))
+        assertEquals(ModifierPreset.INNER_PADDING, inner.activePreset)
+
+        val bgBeforeClip = outer.applyPreset(ModifierPreset.BG_BEFORE_CLIP)
+        val bgBeforeClipCode = ModifierOrderCodeGen.generate(bgBeforeClip)
+        assertTrue(bgBeforeClipCode.indexOf(".background(") < bgBeforeClipCode.indexOf(".clip("))
 
         val moved = outer.moveStep(1, +1)
         assertEquals(ModifierStepType.PADDING, moved.steps[2].type)
+        assertEquals(null, moved.activePreset)
     }
 
     @Test

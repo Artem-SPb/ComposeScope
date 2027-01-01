@@ -14,7 +14,7 @@ Welcome to **ComposeScope**! This guide explains how to navigate the app, get th
 
 When you launch **ComposeScope**, you land on the main catalog screen:
 
-- **Language Switch (`RU` / `EN`)** — located in the top-right corner of the app bar. Tap it at any time to switch the entire interface instantly without losing your place.
+- **Language Switch (`EN` / `RU`)** — located in the top-right corner of the app bar with a globe icon. The badge always shows the target language you can switch to (`RU` while in English, `EN` while in Russian) and updates instantly without losing your place.
 - **Theme Switch** — icon right next to the language button. Cycles through **System → Light → Dark** and saves your choice automatically.
 - **Learning Progress Card** — displays how many available labs you have completed and fills the progress bar as you mark topics done.
 - **Search Bar** — filters the 6 modules in real time. You can type in English or Russian, or search by Compose API names such as `padding`, `ripple`, `weight`, `ellipsis`, `ContentScale`, or `FAB`.

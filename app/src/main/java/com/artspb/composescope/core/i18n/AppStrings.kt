@@ -23,6 +23,10 @@ data class AppStrings(
     val tabBoth: String,
     val tabControls: String,
     val tabCode: String,
+    val theoryCardTitle: String,
+    val tryItTitle: String,
+    val expandHint: String,
+    val collapseHint: String,
     val themeSystem: String,
     val themeLight: String,
     val themeDark: String,
@@ -41,11 +45,14 @@ data class AppStrings(
 
     // Лаборатория 1.1: Modifier Order Lab
     val modTitle: String,
+    val modTheory: String,
+    val modTrySteps: List<String>,
+    val modBoundsLegend: String,
     val modPresetsTitle: String,
     val modPresetOuterPadding: String,
     val modPresetInnerPadding: String,
-    val modPresetClipBeforeBorder: String,
-    val modPresetBorderBeforeClip: String,
+    val modPresetClipBeforeBg: String,
+    val modPresetBgBeforeClip: String,
     val modPresetClickBeforePad: String,
     val modPresetPadBeforeClick: String,
     val modChainTitle: String,
@@ -60,12 +67,16 @@ data class AppStrings(
     val modBorderWidth: String,
     val modInsightPaddingBeforeBg: String,
     val modInsightPaddingAfterBg: String,
+    val modInsightClipBeforeBg: String,
+    val modInsightBgBeforeClip: String,
     val modInsightClickBeforePad: String,
     val modInsightClickAfterPad: String,
     val modInsightDefault: String,
 
     // Лаборатория 1.2: Column / Row / Box Playground
     val layoutTitle: String,
+    val layoutTheory: String,
+    val layoutTrySteps: List<String>,
     val layoutContainerType: String,
     val layoutShowAxes: String,
     val layoutMainAxis: String,
@@ -84,6 +95,8 @@ data class AppStrings(
 
     // Лаборатория 1.3: Text Lab
     val textTitle: String,
+    val textTheory: String,
+    val textTrySteps: List<String>,
     val textSampleContent: String,
     val textAnnotatedPrefix: String,
     val textAnnotatedHighlight: String,
@@ -104,6 +117,8 @@ data class AppStrings(
 
     // Лаборатория 1.4: Image & Icon Lab
     val imgTitle: String,
+    val imgTheory: String,
+    val imgTrySteps: List<String>,
     val imgTabImage: String,
     val imgTabIcon: String,
     val imgContentScale: String,
@@ -127,6 +142,8 @@ data class AppStrings(
 
     // Лаборатория 1.5: Button Gallery
     val btnTitle: String,
+    val btnTheory: String,
+    val btnTrySteps: List<String>,
     val btnTypeSection: String,
     val btnEnabled: String,
     val btnShowIcon: String,

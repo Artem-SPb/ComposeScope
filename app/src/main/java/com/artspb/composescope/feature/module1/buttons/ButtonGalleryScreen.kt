@@ -62,6 +62,8 @@ fun ButtonGalleryScreen(
         onReset = { state = ButtonGalleryState() },
         onToggleCompleted = onToggleCompleted,
         liveCode = liveCode,
+        theory = strings.btnTheory,
+        trySteps = strings.btnTrySteps,
         previewContent = {
             val (accentBg, accentFg) = resolveAccentColors(state.accent)
             val customShape = resolveShape(state.shape)

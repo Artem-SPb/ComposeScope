@@ -72,6 +72,8 @@ fun ImageIconLabScreen(
         onReset = { state = ImageIconLabState() },
         onToggleCompleted = onToggleCompleted,
         liveCode = liveCode,
+        theory = strings.imgTheory,
+        trySteps = strings.imgTrySteps,
         previewContent = {
             val badgeText = if (state.activeTab == ImageLabTab.IMAGE) {
                 "${strings.imgSourceRatioBadge} → ${state.boxWidthDp}×${state.boxHeightDp}.dp"

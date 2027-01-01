@@ -15,6 +15,10 @@ val StringsRu = AppStrings(
     tabBoth = "Всё",
     tabControls = "Контролы",
     tabCode = "Код",
+    theoryCardTitle = "Краткая теория и с чего начать",
+    tryItTitle = "Что попробовать прямо сейчас:",
+    expandHint = "Развернуть",
+    collapseHint = "Свернуть",
     themeSystem = "Системная тема",
     themeLight = "Светлая тема",
     themeDark = "Тёмная тема",
@@ -33,15 +37,22 @@ val StringsRu = AppStrings(
 
     // Лаборатория 1.1: Modifier Order Lab
     modTitle = "Modifier Order Lab",
+    modTheory = "В Jetpack Compose нет отдельного margin — вместо него всё зависит от порядка вызовов в цепочке Modifier. Каждый модификатор оборачивает все последующие сверху вниз. Оранжевый пунктир на сцене — это внешняя граница контейнера (size).",
+    modTrySteps = listOf(
+        "Поочерёдно нажми «padding → bg» и «bg → padding» — посмотри, как синий фон то отступает от пунктира, то заливает его целиком.",
+        "Сравни «clip → bg» и «bg → clip» — если фон идёт раньше clip, углы останутся квадратными.",
+        "Выбери «clickable → padding» и нажми рядом с оранжевым пунктиром: ripple и клик сработают даже по отступу!"
+    ),
+    modBoundsLegend = "Внешняя граница (size)",
     modPresetsTitle = "Готовые сценарии-ловушки",
     modPresetOuterPadding = "padding → bg (внешний)",
     modPresetInnerPadding = "bg → padding (внутренний)",
-    modPresetClipBeforeBorder = "clip → border",
-    modPresetBorderBeforeClip = "border → clip",
+    modPresetClipBeforeBg = "clip → bg (скруглён)",
+    modPresetBgBeforeClip = "bg → clip (квадратный!)",
     modPresetClickBeforePad = "clickable → padding",
     modPresetPadBeforeClick = "padding → clickable",
     modChainTitle = "Порядок цепочки Modifier (сверху вниз)",
-    modChainHint = "Двигай стрелками ↑ ↓ — смотри, как меняется результат и зона ripple!",
+    modChainHint = "Двигай стрелками ↑ ↓ или отключай чекбоксами — сцена и код обновятся сразу.",
     modParamsTitle = "Параметры модификаторов",
     modClicksLabel = { count -> "Клики: $count" },
     modTapHint = "Нажми на блок",
@@ -50,14 +61,22 @@ val StringsRu = AppStrings(
     modPadding = "padding",
     modCornerRadius = "clip radius",
     modBorderWidth = "border width",
-    modInsightPaddingBeforeBg = "padding стоит ДО background → работает как внешний margin.",
-    modInsightPaddingAfterBg = "padding стоит ПОСЛЕ background → работает как внутренний отступ.",
-    modInsightClickBeforePad = "clickable ДО padding → область нажатия и ripple включают отступ!",
-    modInsightClickAfterPad = "clickable ПОСЛЕ padding → кликается только внутренняя область.",
-    modInsightDefault = "Меняй порядок модификаторов, чтобы увидеть, как Compose применяет их последовательно.",
+    modInsightPaddingBeforeBg = "padding стоит ДО background → отступ снаружи синего блока (работает как margin).",
+    modInsightPaddingAfterBg = "padding стоит ПОСЛЕ background → синий фон дошёл до пунктира, а отступ стал внутренним.",
+    modInsightClipBeforeBg = "clip стоит ДО background → фон и ripple аккуратно скруглены по форме.",
+    modInsightBgBeforeClip = "background стоит ДО clip → фон нарисовался квадратом до обрезки! Перенеси clip выше.",
+    modInsightClickBeforePad = "clickable ДО padding → область нажатия и ripple включают внешний отступ (нажми у пунктира!).",
+    modInsightClickAfterPad = "clickable ПОСЛЕ padding → нажимается только внутренняя карточка.",
+    modInsightDefault = "Меняй порядок модификаторов стрелками ↑ ↓, чтобы увидеть, как Compose применяет их сверху вниз.",
 
     // Лаборатория 1.2: Column / Row / Box Playground
     layoutTitle = "Column / Row / Box",
+    layoutTheory = "Column раскладывает элементы вертикально, Row — горизонтально, а Box — слоями друг на друге. За распределение вдоль основной оси (синяя стрелка) отвечает Arrangement, а за выравнивание поперёк (бирюзовая) — Alignment.",
+    layoutTrySteps = listOf(
+        "Переключай Column и Row — следи, как меняются местами синяя (Main) и бирюзовая (Cross) оси.",
+        "Сравни SpaceBetween, SpaceAround и SpaceEvenly, а потом включи Modifier.weight() и покрути веса.",
+        "Переключись на Box и попробуй отдельно двигать contentAlignment, Modifier.align() у бейджа и matchParentSize()."
+    ),
     layoutContainerType = "Контейнер",
     layoutShowAxes = "Показать оси (Main / Cross)",
     layoutMainAxis = "Main Axis (Arrangement)",
@@ -76,6 +95,12 @@ val StringsRu = AppStrings(
 
     // Лаборатория 1.3: Text Lab
     textTitle = "Text Lab",
+    textTheory = "Text в Compose автоматически переносит строки внутри ширины родителя (пунктирная рамка на сцене). Чтобы управлять обрезкой, комбинируют maxLines и TextOverflow, а для разного стиля внутри одной строки используют AnnotatedString.",
+    textTrySteps = listOf(
+        "Уменьши ширину контейнера до ~140.dp и поставь maxLines = 2.",
+        "Попереключай Clip, Ellipsis и Visible — посмотри, как ведёт себя лишний текст на границе рамки.",
+        "Включи режим AnnotatedString, чтобы увидеть выделение части фразы через SpanStyle."
+    ),
     textSampleContent = "Jetpack Compose делает вёрстку декларативной, предсказуемой и приятной для визуального изучения!",
     textAnnotatedPrefix = "В Compose легко выделять ",
     textAnnotatedHighlight = "ключевые фрагменты",
@@ -96,6 +121,12 @@ val StringsRu = AppStrings(
 
     // Лаборатория 1.4: Image & Icon Lab
     imgTitle = "Image & Icon Lab",
+    imgTheory = "ContentScale определяет, как картинка (здесь 16:9) впишется в контейнер с другими пропорциями. Белые уголки показывают, обрезаны ли края, а круг в центре сразу выдаёт искажение пропорций (становится овалом).",
+    imgTrySteps = listOf(
+        "Сделай контейнер узким или широким и прощёлкай Fit, Crop и FillBounds.",
+        "Обрати внимание на круг в центре в режиме FillBounds и на уголки в режиме Crop.",
+        "Переключись на вкладку Icon, чтобы покрутить размер, tint и подложку для векторной иконки."
+    ),
     imgTabImage = "Image (ContentScale)",
     imgTabIcon = "Icon",
     imgContentScale = "ContentScale",
@@ -119,6 +150,12 @@ val StringsRu = AppStrings(
 
     // Лаборатория 1.5: Button Gallery
     btnTitle = "Button Gallery",
+    btnTheory = "Material 3 разделяет кнопки по визуальному весу (акценту): от главного действия (Filled / FAB) через среднее (Tonal / Elevated / Outlined) до второстепенного (TextButton). Это помогает пользователю сразу видеть главную кнопку на экране.",
+    btnTrySteps = listOf(
+        "Прощёлкай все 8 типов кнопок и читай подсказку под сценой, когда какую выбирать.",
+        "Выключи «Активна (enabled)», чтобы увидеть стандартное неактивное состояние Material 3.",
+        "Поменяй форму (Shape), акцентный цвет и скопируй готовый код во вкладке «Код»."
+    ),
     btnTypeSection = "Тип кнопки Material 3",
     btnEnabled = "Активна (enabled)",
     btnShowIcon = "Показать иконку",

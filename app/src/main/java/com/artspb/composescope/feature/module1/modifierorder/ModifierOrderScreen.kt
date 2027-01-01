@@ -15,13 +15,14 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.ArrowDownward
 import androidx.compose.material.icons.rounded.ArrowUpward
-import androidx.compose.material3.AssistChip
+import androidx.compose.material.icons.rounded.Check
 import androidx.compose.material3.Checkbox
+import androidx.compose.material3.FilterChip
+import androidx.compose.material3.FilterChipDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -62,7 +63,9 @@ fun ModifierOrderScreen(
     val strings = LocalStrings.current
     var state by remember { mutableStateOf(ModifierOrderState()) }
     val liveCode = remember(state) { ModifierOrderCodeGen.generate(state) }
-    val insight = remember(state.steps, strings) { computeInsight(state.steps, strings) }
+    val insight = remember(state.steps, state.activePreset, strings) {
+        computeInsight(state, strings)
+    }
 
     LabScaffold(
         title = strings.modTitle,
@@ -71,12 +74,14 @@ fun ModifierOrderScreen(
         onReset = { state = ModifierOrderState() },
         onToggleCompleted = onToggleCompleted,
         liveCode = liveCode,
+        theory = strings.modTheory,
+        trySteps = strings.modTrySteps,
         previewContent = {
             val primaryColor = MaterialTheme.colorScheme.primary
             val bgColor = MaterialTheme.colorScheme.primaryContainer
             val outlineColor = MaterialTheme.colorScheme.tertiary
 
-            // Собираю цепочку Modifier в том же порядке, что выбрал пользователь
+            // Собираю цепочку Modifier строго в порядке, выбранном пользователем
             val dynamicModifier = state.steps
                 .filter { it.enabled }
                 .fold(Modifier as Modifier) { acc, step ->
@@ -94,12 +99,12 @@ fun ModifierOrderScreen(
                 }
 
             PreviewStageBox(
-                height = 225.dp,
+                height = 230.dp,
                 badge = strings.modClicksLabel(state.clickCount)
             ) {
-                Box(
-                    modifier = Modifier
-                        .then(
+                Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                    Box(
+                        modifier = Modifier.then(
                             if (state.showOuterBounds) {
                                 Modifier.drawBehind {
                                     drawRoundRect(
@@ -115,24 +120,34 @@ fun ModifierOrderScreen(
                                 Modifier
                             }
                         )
-                ) {
-                    Box(
-                        modifier = dynamicModifier,
-                        contentAlignment = Alignment.Center
                     ) {
-                        Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                            Text(
-                                text = "Compose",
-                                style = MaterialTheme.typography.titleSmall,
-                                color = MaterialTheme.colorScheme.onPrimaryContainer,
-                                fontWeight = FontWeight.Bold
-                            )
-                            Text(
-                                text = strings.modTapHint,
-                                style = MaterialTheme.typography.labelSmall,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant
-                            )
+                        Box(
+                            modifier = dynamicModifier,
+                            contentAlignment = Alignment.Center
+                        ) {
+                            Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                                Text(
+                                    text = "Compose",
+                                    style = MaterialTheme.typography.titleSmall,
+                                    color = MaterialTheme.colorScheme.onPrimaryContainer,
+                                    fontWeight = FontWeight.Bold
+                                )
+                                Text(
+                                    text = strings.modTapHint,
+                                    style = MaterialTheme.typography.labelSmall,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                                )
+                            }
                         }
+                    }
+
+                    if (state.showOuterBounds) {
+                        Spacer(Modifier.height(6.dp))
+                        Text(
+                            text = "┄ ${strings.modBoundsLegend}",
+                            style = MaterialTheme.typography.labelSmall,
+                            color = outlineColor
+                        )
                     }
                 }
             }
@@ -140,29 +155,48 @@ fun ModifierOrderScreen(
         controlsContent = {
             InsightBanner(text = insight)
 
-            // Пресеты-ловушки
+            // Пресеты-ловушки с явной подсветкой выбранного чипа
             ControlSectionCard(title = strings.modPresetsTitle) {
+                val presets = listOf(
+                    ModifierPreset.OUTER_PADDING to strings.modPresetOuterPadding,
+                    ModifierPreset.INNER_PADDING to strings.modPresetInnerPadding,
+                    ModifierPreset.CLIP_BEFORE_BG to strings.modPresetClipBeforeBg,
+                    ModifierPreset.BG_BEFORE_CLIP to strings.modPresetBgBeforeClip,
+                    ModifierPreset.CLICK_BEFORE_PADDING to strings.modPresetClickBeforePad,
+                    ModifierPreset.PADDING_BEFORE_CLICK to strings.modPresetPadBeforeClick
+                )
                 FlowRow(
                     horizontalArrangement = Arrangement.spacedBy(8.dp),
                     verticalArrangement = Arrangement.spacedBy(4.dp)
                 ) {
-                    PresetChip(strings.modPresetOuterPadding) {
-                        state = state.applyPreset(ModifierPreset.OUTER_PADDING)
-                    }
-                    PresetChip(strings.modPresetInnerPadding) {
-                        state = state.applyPreset(ModifierPreset.INNER_PADDING)
-                    }
-                    PresetChip(strings.modPresetClipBeforeBorder) {
-                        state = state.applyPreset(ModifierPreset.CLIP_BEFORE_BORDER)
-                    }
-                    PresetChip(strings.modPresetBorderBeforeClip) {
-                        state = state.applyPreset(ModifierPreset.BORDER_BEFORE_CLIP)
-                    }
-                    PresetChip(strings.modPresetClickBeforePad) {
-                        state = state.applyPreset(ModifierPreset.CLICK_BEFORE_PADDING)
-                    }
-                    PresetChip(strings.modPresetPadBeforeClick) {
-                        state = state.applyPreset(ModifierPreset.PADDING_BEFORE_CLICK)
+                    presets.forEach { (preset, label) ->
+                        val isSelected = state.activePreset == preset
+                        FilterChip(
+                            selected = isSelected,
+                            onClick = { state = state.applyPreset(preset) },
+                            label = {
+                                Text(
+                                    text = label,
+                                    style = MaterialTheme.typography.labelSmall
+                                )
+                            },
+                            leadingIcon = if (isSelected) {
+                                {
+                                    Icon(
+                                        imageVector = Icons.Rounded.Check,
+                                        contentDescription = null,
+                                        modifier = Modifier.size(16.dp)
+                                    )
+                                }
+                            } else {
+                                null
+                            },
+                            colors = FilterChipDefaults.filterChipColors(
+                                selectedContainerColor = MaterialTheme.colorScheme.primaryContainer,
+                                selectedLabelColor = MaterialTheme.colorScheme.onPrimaryContainer,
+                                selectedLeadingIconColor = MaterialTheme.colorScheme.primary
+                            )
+                        )
                     }
                 }
             }
@@ -204,7 +238,7 @@ fun ModifierOrderScreen(
                     valueText = "${state.sizeDp}.dp",
                     value = state.sizeDp.toFloat(),
                     onValueChange = { state = state.copy(sizeDp = it.roundToInt()) },
-                    valueRange = 100f..200f
+                    valueRange = 100f..190f
                 )
                 LabeledSlider(
                     label = strings.modPadding,
@@ -230,14 +264,6 @@ fun ModifierOrderScreen(
                 )
             }
         }
-    )
-}
-
-@Composable
-private fun PresetChip(label: String, onClick: () -> Unit) {
-    AssistChip(
-        onClick = onClick,
-        label = { Text(label, style = MaterialTheme.typography.labelSmall) }
     )
 }
 
@@ -321,13 +347,26 @@ private fun ModifierChainRow(
     }
 }
 
-private fun computeInsight(steps: List<ModifierStep>, strings: AppStrings): String {
-    val active = steps.filter { it.enabled }.map { it.type }
+private fun computeInsight(state: ModifierOrderState, strings: AppStrings): String {
+    // Если выбран конкретный пресет — сразу объясняю именно его суть
+    when (state.activePreset) {
+        ModifierPreset.OUTER_PADDING -> return strings.modInsightPaddingBeforeBg
+        ModifierPreset.INNER_PADDING -> return strings.modInsightPaddingAfterBg
+        ModifierPreset.CLIP_BEFORE_BG -> return strings.modInsightClipBeforeBg
+        ModifierPreset.BG_BEFORE_CLIP -> return strings.modInsightBgBeforeClip
+        ModifierPreset.CLICK_BEFORE_PADDING -> return strings.modInsightClickBeforePad
+        ModifierPreset.PADDING_BEFORE_CLICK -> return strings.modInsightClickAfterPad
+        null -> Unit
+    }
+
+    val active = state.steps.filter { it.enabled }.map { it.type }
     val padIdx = active.indexOf(ModifierStepType.PADDING)
     val bgIdx = active.indexOf(ModifierStepType.BACKGROUND)
+    val clipIdx = active.indexOf(ModifierStepType.CLIP)
     val clickIdx = active.indexOf(ModifierStepType.CLICKABLE)
 
     return when {
+        bgIdx >= 0 && clipIdx >= 0 && bgIdx < clipIdx -> strings.modInsightBgBeforeClip
         clickIdx >= 0 && padIdx >= 0 && clickIdx < padIdx -> strings.modInsightClickBeforePad
         padIdx >= 0 && bgIdx >= 0 && padIdx < bgIdx -> strings.modInsightPaddingBeforeBg
         padIdx >= 0 && bgIdx >= 0 && padIdx > bgIdx -> strings.modInsightPaddingAfterBg

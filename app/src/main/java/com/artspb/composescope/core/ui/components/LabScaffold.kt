@@ -60,6 +60,8 @@ fun LabScaffold(
     onReset: () -> Unit,
     onToggleCompleted: () -> Unit,
     liveCode: String,
+    theory: String? = null,
+    trySteps: List<String> = emptyList(),
     previewContent: @Composable () -> Unit,
     controlsContent: @Composable ColumnScope.() -> Unit
 ) {
@@ -162,6 +164,12 @@ fun LabScaffold(
                 verticalArrangement = Arrangement.spacedBy(12.dp)
             ) {
                 if (mode == LabBottomMode.BOTH || mode == LabBottomMode.CONTROLS) {
+                    if (theory != null) {
+                        TheoryGuideCard(
+                            theory = theory,
+                            trySteps = trySteps
+                        )
+                    }
                     controlsContent()
                 }
                 if (mode == LabBottomMode.BOTH || mode == LabBottomMode.CODE) {
