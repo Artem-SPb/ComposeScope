@@ -2,11 +2,13 @@
   🌐 <a href="README.md">English</a> &nbsp;|&nbsp; <strong>Русский</strong>
 </p>
 
-<h1 align="center">ComposeScope</h1>
+<p align="center">
+  <img src="docs/assets/banner.jpg" alt="ComposeScope — Интерактивный визуальный тренажёр Jetpack Compose (Android & Web)" width="100%" />
+</p>
 
 <p align="center">
   <strong>Интерактивный визуальный тренажёр-песочница для изучения Jetpack Compose</strong><br/>
-  Написан на 100% Jetpack Compose и Material 3
+  Написан на 100% Jetpack Compose и Material 3 · Android и Web (Wasm)
 </p>
 
 <p align="center">

@@ -2,11 +2,13 @@
   🌐 <strong>English</strong> &nbsp;|&nbsp; <a href="README.ru.md">Русский</a>
 </p>
 
-<h1 align="center">ComposeScope</h1>
+<p align="center">
+  <img src="docs/assets/banner.jpg" alt="ComposeScope — Interactive Jetpack Compose Sandbox (Android & Web)" width="100%" />
+</p>
 
 <p align="center">
   <strong>Interactive visual sandbox for learning Jetpack Compose</strong><br/>
-  Built 100% with Jetpack Compose &amp; Material 3
+  Built 100% with Jetpack Compose &amp; Material 3 · Android &amp; Web (Wasm)
 </p>
 
 <p align="center">
