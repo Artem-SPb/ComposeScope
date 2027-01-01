@@ -17,6 +17,14 @@ import com.artspb.composescope.feature.module1.imageicon.ImageIconLabScreen
 import com.artspb.composescope.feature.module1.layouts.LayoutPlaygroundScreen
 import com.artspb.composescope.feature.module1.modifierorder.ModifierOrderScreen
 import com.artspb.composescope.feature.module1.text.TextLabScreen
+import com.artspb.composescope.feature.module2.inputs.InputControlsScreen
+import com.artspb.composescope.feature.module2.lazylists.LazyListsScreen
+import com.artspb.composescope.feature.module2.overlays.OverlaysScreen
+import com.artspb.composescope.feature.module2.theme.ThemeLabScreen
+import com.artspb.composescope.feature.module3.phases.PhasesLabScreen
+import com.artspb.composescope.feature.module3.recomposition.RecompositionLabScreen
+import com.artspb.composescope.feature.module3.state.RememberLabScreen
+import com.artspb.composescope.feature.module4.sideeffects.SideEffectsScreen
 
 @Composable
 fun ComposeScopeNavHost(
@@ -62,6 +70,14 @@ fun ComposeScopeNavHost(
                         LabIds.TEXT_LAB -> TextLabRoute
                         LabIds.IMAGE_ICON_LAB -> ImageIconLabRoute
                         LabIds.BUTTON_GALLERY -> ButtonGalleryRoute
+                        LabIds.LAZY_LISTS -> LazyListsRoute
+                        LabIds.INPUT_CONTROLS -> InputControlsRoute
+                        LabIds.OVERLAYS -> OverlaysRoute
+                        LabIds.THEME_LAB -> ThemeLabRoute
+                        LabIds.REMEMBER_LAB -> RememberLabRoute
+                        LabIds.RECOMPOSITION_LAB -> RecompositionLabRoute
+                        LabIds.PHASES_LAB -> PhasesLabRoute
+                        LabIds.SIDE_EFFECTS -> SideEffectsRoute
                         else -> null
                     }
                     if (destination != null) {
@@ -73,6 +89,7 @@ fun ComposeScopeNavHost(
             )
         }
 
+        // Модуль 1
         composable<ModifierOrderRoute> {
             ModifierOrderScreen(
                 isCompleted = LabIds.MODIFIER_ORDER in uiState.completedLabIds,
@@ -80,7 +97,6 @@ fun ComposeScopeNavHost(
                 onToggleCompleted = { onToggleLabCompleted(LabIds.MODIFIER_ORDER) }
             )
         }
-
         composable<LayoutPlaygroundRoute> {
             LayoutPlaygroundScreen(
                 isCompleted = LabIds.LAYOUT_PLAYGROUND in uiState.completedLabIds,
@@ -88,7 +104,6 @@ fun ComposeScopeNavHost(
                 onToggleCompleted = { onToggleLabCompleted(LabIds.LAYOUT_PLAYGROUND) }
             )
         }
-
         composable<TextLabRoute> {
             TextLabScreen(
                 isCompleted = LabIds.TEXT_LAB in uiState.completedLabIds,
@@ -96,7 +111,6 @@ fun ComposeScopeNavHost(
                 onToggleCompleted = { onToggleLabCompleted(LabIds.TEXT_LAB) }
             )
         }
-
         composable<ImageIconLabRoute> {
             ImageIconLabScreen(
                 isCompleted = LabIds.IMAGE_ICON_LAB in uiState.completedLabIds,
@@ -104,12 +118,73 @@ fun ComposeScopeNavHost(
                 onToggleCompleted = { onToggleLabCompleted(LabIds.IMAGE_ICON_LAB) }
             )
         }
-
         composable<ButtonGalleryRoute> {
             ButtonGalleryScreen(
                 isCompleted = LabIds.BUTTON_GALLERY in uiState.completedLabIds,
                 onBack = { navController.popBackStack() },
                 onToggleCompleted = { onToggleLabCompleted(LabIds.BUTTON_GALLERY) }
+            )
+        }
+
+        // Модуль 2
+        composable<LazyListsRoute> {
+            LazyListsScreen(
+                isCompleted = LabIds.LAZY_LISTS in uiState.completedLabIds,
+                onBack = { navController.popBackStack() },
+                onToggleCompleted = { onToggleLabCompleted(LabIds.LAZY_LISTS) }
+            )
+        }
+        composable<InputControlsRoute> {
+            InputControlsScreen(
+                isCompleted = LabIds.INPUT_CONTROLS in uiState.completedLabIds,
+                onBack = { navController.popBackStack() },
+                onToggleCompleted = { onToggleLabCompleted(LabIds.INPUT_CONTROLS) }
+            )
+        }
+        composable<OverlaysRoute> {
+            OverlaysScreen(
+                isCompleted = LabIds.OVERLAYS in uiState.completedLabIds,
+                onBack = { navController.popBackStack() },
+                onToggleCompleted = { onToggleLabCompleted(LabIds.OVERLAYS) }
+            )
+        }
+        composable<ThemeLabRoute> {
+            ThemeLabScreen(
+                isCompleted = LabIds.THEME_LAB in uiState.completedLabIds,
+                onBack = { navController.popBackStack() },
+                onToggleCompleted = { onToggleLabCompleted(LabIds.THEME_LAB) }
+            )
+        }
+
+        // Модуль 3
+        composable<RememberLabRoute> {
+            RememberLabScreen(
+                isCompleted = LabIds.REMEMBER_LAB in uiState.completedLabIds,
+                onBack = { navController.popBackStack() },
+                onToggleCompleted = { onToggleLabCompleted(LabIds.REMEMBER_LAB) }
+            )
+        }
+        composable<RecompositionLabRoute> {
+            RecompositionLabScreen(
+                isCompleted = LabIds.RECOMPOSITION_LAB in uiState.completedLabIds,
+                onBack = { navController.popBackStack() },
+                onToggleCompleted = { onToggleLabCompleted(LabIds.RECOMPOSITION_LAB) }
+            )
+        }
+        composable<PhasesLabRoute> {
+            PhasesLabScreen(
+                isCompleted = LabIds.PHASES_LAB in uiState.completedLabIds,
+                onBack = { navController.popBackStack() },
+                onToggleCompleted = { onToggleLabCompleted(LabIds.PHASES_LAB) }
+            )
+        }
+
+        // Модуль 4
+        composable<SideEffectsRoute> {
+            SideEffectsScreen(
+                isCompleted = LabIds.SIDE_EFFECTS in uiState.completedLabIds,
+                onBack = { navController.popBackStack() },
+                onToggleCompleted = { onToggleLabCompleted(LabIds.SIDE_EFFECTS) }
             )
         }
     }
