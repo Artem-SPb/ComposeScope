@@ -50,3 +50,23 @@ data object PhasesLabRoute
 // Модуль 4: Side-эффекты
 @Serializable
 data object SideEffectsRoute
+
+// Модуль 5: Анимации, жесты и Canvas
+@Serializable
+data object AnimationsLabRoute
+
+@Serializable
+data object GesturesLabRoute
+
+@Serializable
+data object CanvasLabRoute
+
+// Модуль 6: Миграция и практика
+@Serializable
+data object XmlCheatsheetRoute
+
+@Serializable
+data object AndroidViewInteropRoute
+
+@Serializable
+data object FixChallengesRoute

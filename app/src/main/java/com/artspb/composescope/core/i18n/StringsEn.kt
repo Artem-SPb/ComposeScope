@@ -174,5 +174,7 @@ val StringsEn = AppStrings(
 
     m2 = Module2StringsEn,
     m3 = Module3StringsEn,
-    m4 = Module4StringsEn
+    m4 = Module4StringsEn,
+    m5 = Module5StringsEn,
+    m6 = Module6StringsEn
 )
