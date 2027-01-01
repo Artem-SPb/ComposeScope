@@ -13,7 +13,7 @@
   <img src="https://img.shields.io/badge/Kotlin-2.2-7F52FF?logo=kotlin&logoColor=white" alt="Kotlin" />
   <img src="https://img.shields.io/badge/Jetpack%20Compose-Material%203-4285F4?logo=jetpackcompose&logoColor=white" alt="Jetpack Compose" />
   <img src="https://img.shields.io/badge/Min%20SDK-24-3DDC84?logo=android&logoColor=white" alt="Min SDK 24" />
-  <img src="https://img.shields.io/badge/Версия-v1.0.0-0D9488" alt="v1.0.0" />
+  <img src="https://img.shields.io/badge/Версия-v1.1.0-0D9488" alt="v1.1.0" />
   <a href="LICENSE">
     <img src="https://img.shields.io/badge/Лицензия-MIT-F59E0B" alt="Лицензия MIT" />
   </a>
@@ -23,12 +23,16 @@
 </p>
 
 <p align="center">
+  <a href="https://artem-spb.github.io/ComposeScope/">
+    <img src="https://img.shields.io/badge/Открыть%20в%20браузере-Web%20Demo%20(Wasm)-0D9488?style=for-the-badge&logo=webassembly&logoColor=white" alt="Открыть Web Demo" />
+  </a>
+  &nbsp;
   <a href="https://github.com/Artem-SPb/ComposeScope/releases/latest">
     <img src="https://img.shields.io/badge/Скачать%20APK-GitHub%20Releases-1D4ED8?style=for-the-badge&logo=android&logoColor=white" alt="Скачать APK" />
   </a>
   &nbsp;
   <a href="docs/USER_GUIDE.ru.md">
-    <img src="https://img.shields.io/badge/Открыть-Руководство-0D9488?style=for-the-badge" alt="Руководство пользователя" />
+    <img src="https://img.shields.io/badge/Открыть-Руководство-475569?style=for-the-badge" alt="Руководство пользователя" />
   </a>
 </p>
 
@@ -55,8 +59,8 @@
 
 | Способ | Для кого | Статус |
 |---|---|---|
+| 🌐 **[Web-версия в браузере (GitHub Pages)](https://artem-spb.github.io/ComposeScope/)** | Все 19 лабораторий прямо в браузере на **Compose Multiplatform (Wasm)** — без установки! | ✅ Готово (v1.1) |
 | 📱 **Готовый APK ([GitHub Releases](https://github.com/Artem-SPb/ComposeScope/releases/latest))** | Для любого Android-смартфона (Android 7.0+) — скачай и установи за 10 секунд | ✅ Доступно в релизах |
-| 🌐 **Web-версия в браузере (Compose Multiplatform / Wasm)** | Запуск песочницы прямо по ссылке в браузере без установки на телефон | 🧭 В планах (после v1.0) |
 | 💻 **Сборка из исходников (Android Studio / Gradle)** | Для разработчиков, которые хотят изучить код, превью или внести PR | ✅ Доступно сейчас |
 
 ---
@@ -81,7 +85,7 @@
 | **4. Side-эффекты** | `Side-Effects Live Timeline` (`LaunchedEffect`, `DisposableEffect`, `SideEffect`, `rememberCoroutineScope`) | `v0.2` | ✅ Готово |
 | **5. Анимации, жесты и Canvas** | `animate*AsState` (Spring vs Tween), `AnimatedVisibility/Content`, жесты (`pointerInput`), `Canvas Lab` | `v1.0` | ✅ Готово |
 | **6. Миграция и практика** | Интерактивная шпаргалка `XML → Compose`, `AndroidView` interop, мини-челленджи «Почини Compose» | `v1.0` | ✅ Готово |
-| **Web-версия (опционально)** | Интерактивная песочница прямо в браузере на **Compose Multiplatform (Web / Wasm)** через GitHub Pages | `после v1.0` | 🌐 В планах |
+| **Web-версия (Compose Multiplatform / Wasm)** | Все 19 лабораторий в браузере на GitHub Pages с сохранением прогресса в `localStorage` | `v1.1` | ✅ Готово |
 
 ---
 
@@ -123,26 +127,24 @@
 ## Структура проекта
 
 ```text
+shared/src/
+├── commonMain/kotlin/com/artspb/composescope/
+│   ├── ComposeScopeRoot.kt     # Общий корень и адаптивная навигация (Android + Web)
+│   ├── domain/model/           # AppLanguage, ThemeMode, LabModule, LabTopic
+│   ├── data/                   # Интерфейс PreferencesStore и CatalogRepository
+│   ├── core/
+│   │   ├── i18n/               # AppStrings, StringsRu, StringsEn (все 6 модулей)
+│   │   ├── code/               # KotlinSyntaxHighlighter (лёгкий лексер без библиотек)
+│   │   ├── platform/           # PlatformServices (Clipboard, SystemBars, Interop)
+│   │   └── ui/                 # Тема M3, LabScaffold, PreviewStageBox, LiveCodeCard
+│   └── feature/                # HomeScreen + Модули 1–6 (19 интерактивных лабораторий)
+├── commonTest/                 # Кроссплатформенные unit-тесты для всех 6 модулей
+└── wasmJsMain/                 # ComposeViewport, localStorage, Clipboard, index.html
+
 app/src/main/java/com/artspb/composescope/
-├── ComposeScopeApp.kt          # Application + AppContainer (manual DI)
-├── MainActivity.kt             # Edge-to-edge хост, тема и провайдер LocalStrings
-├── domain/model/               # AppLanguage, ThemeMode, LabModule, LabTopic
-├── data/                       # PreferencesRepository (DataStore), CatalogRepository
-├── core/
-│   ├── i18n/                   # AppStrings, StringsRu, StringsEn
-│   ├── code/                   # KotlinSyntaxHighlighter (лёгкий лексер без библиотек)
-│   └── ui/
-│       ├── theme/              # Фирменная палитра M3 Light/Dark, типографика, формы
-│       └── components/         # LabScaffold, PreviewStageBox, LiveCodeCard, контролы
-├── navigation/                 # Типобезопасные @Serializable маршруты и NavHost
-└── feature/
-    ├── home/                   # AppViewModel и главный каталог HomeScreen
-    ├── module1/                # 5 лабораторий «Основы и вёрстка»
-    ├── module2/                # 4 лаборатории «Списки и Material 3»
-    ├── module3/                # 3 лаборатории «State и рекомпозиция»
-    ├── module4/                # Side-Effects Live Timeline
-    ├── module5/                # 3 лаборатории «Анимации, жесты и Canvas»
-    └── module6/                # Шпаргалка XML → Compose, AndroidView и челленджи
+├── ComposeScopeApp.kt          # Android Application + DataStore контейнер
+├── MainActivity.kt             # Edge-to-edge хост Activity
+└── AndroidPlatformServices.kt  # DataStore, ClipboardManager, настоящий AndroidView
 ```
 
 ---
@@ -163,11 +165,17 @@ cd ComposeScope
 Открой проект в Android Studio и нажми **Run**, либо собери через Gradle:
 
 ```bash
-# Запуск unit-тестов
-./gradlew testDebugUnitTest
+# Запуск кроссплатформенных unit-тестов
+./gradlew :shared:testAndroidHostTest
 
-# Сборка debug APK
-./gradlew assembleDebug
+# Сборка Android debug APK
+./gradlew :app:assembleDebug
+
+# Локальный запуск Web/Wasm в браузере
+./gradlew :shared:wasmJsBrowserDevelopmentRun
+
+# Production-сборка Web/Wasm для хостинга
+./gradlew :shared:wasmJsBrowserDistribution
 ```
 
 В Windows PowerShell:

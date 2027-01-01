@@ -12,9 +12,9 @@
 
 ## 0. Как установить и запустить
 
+- **Прямо в браузере (без установки):** открой **[ComposeScope Web Demo](https://artem-spb.github.io/ComposeScope/)** (на Compose Multiplatform / Wasm) в любом современном браузере на ПК или телефоне.
 - **На Android-телефон (без Android Studio):** открой **[GitHub Releases](https://github.com/Artem-SPb/ComposeScope/releases/latest)** прямо с телефона (Android 7.0+), скачай последний `ComposeScope-*.apk` и установи как обычное приложение.
-- **Прямо в браузере *(в планах)*:** после выхода `v1.0` запланирована веб-версия на **Compose Multiplatform (Web / Wasm)**, которую можно будет открыть по ссылке без установки.
-- **Для разработчиков:** клонируй репозиторий, открой в Android Studio и нажми **Run** (или собери командой `./gradlew assembleDebug`).
+- **Для разработчиков:** клонируй репозиторий, открой в Android Studio и нажми **Run** (или выполни `./gradlew :app:assembleDebug` / `./gradlew :shared:wasmJsBrowserDevelopmentRun`).
 
 ---
 
