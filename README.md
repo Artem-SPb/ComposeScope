@@ -14,6 +14,9 @@
   <img src="https://img.shields.io/badge/Jetpack%20Compose-Material%203-4285F4?logo=jetpackcompose&logoColor=white" alt="Jetpack Compose" />
   <img src="https://img.shields.io/badge/Min%20SDK-24-3DDC84?logo=android&logoColor=white" alt="Min SDK 24" />
   <img src="https://img.shields.io/badge/Status-v0.2-0D9488" alt="v0.2" />
+  <a href="LICENSE">
+    <img src="https://img.shields.io/badge/License-MIT-F59E0B" alt="MIT License" />
+  </a>
   <a href="https://github.com/Artem-SPb/ComposeScope/actions/workflows/ci-release.yml">
     <img src="https://github.com/Artem-SPb/ComposeScope/actions/workflows/ci-release.yml/badge.svg" alt="CI" />
   </a>
@@ -164,3 +167,29 @@ On Windows PowerShell:
 
 - 📘 [User Guide (English)](docs/USER_GUIDE.md)
 - 📕 [Руководство пользователя (Русский)](docs/USER_GUIDE.ru.md)
+
+---
+
+## Author & Contacts
+
+**Artem Shenin**
+
+<p>
+  <a href="https://github.com/Artem-SPb">
+    <img src="https://img.shields.io/badge/GitHub-Artem--SPb-181717?style=for-the-badge&logo=github&logoColor=white" alt="GitHub" />
+  </a>
+  &nbsp;
+  <a href="https://t.me/the_sun34">
+    <img src="https://img.shields.io/badge/Telegram-@the__sun34-26A5E4?style=for-the-badge&logo=telegram&logoColor=white" alt="Telegram" />
+  </a>
+  &nbsp;
+  <a href="https://www.linkedin.com/in/artemshenin/">
+    <img src="https://img.shields.io/badge/LinkedIn-artemshenin-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn" />
+  </a>
+</p>
+
+---
+
+## License
+
+This project is licensed under the **[MIT License](LICENSE)** — feel free to learn from it, fork it, and reuse the code snippets in your own apps.
